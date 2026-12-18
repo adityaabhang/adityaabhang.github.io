@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Franka FR3 Grasp Selection with PCA and Centerline Rules — Aditya Abhang</title>
+  <meta name="description" content="ECET 549 project at Purdue: a training-free, CPU-only grasp selector using PCA and a centerline rule, tested on 60 photos of plastic fruit, 48 Jacquard scenes and an Isaac Sim Franka FR3, with a pi0.5 policy on the real arm for context." />
+  <link rel="canonical" href="https://adityaabhang.github.io/projects/fr3-grasp-selection.html" />
+  <meta property="og:title" content="Franka FR3 Grasp Selection with PCA and Centerline Rules — Aditya Abhang" />
+  <meta property="og:description" content="ECET 549 project at Purdue: a training-free, CPU-only grasp selector using PCA and a centerline rule, tested on 60 photos of plastic fruit, 48 Jacquard scenes and an Isaac Sim Franka FR3, with a pi0.5 policy on the real arm for context." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/projects/fr3-grasp-selection.html" />
+  <meta property="og:image" content="https://adityaabhang.github.io/media/fr3-grasping/sim-banana.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0F1620" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../assets/architecture.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Where Should the Gripper Grasp? PCA and Centerline Grasp Selection from Camera Images, Tested on Photos and in Simulation", "author": [{"@type": "Person", "name": "Aditya Uday Abhang", "url": "https://adityaabhang.github.io/"}, {"@type": "Person", "name": "Kevin Biju Mathew"}], "datePublished": "2026-12", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://adityaabhang.github.io/"}, "about": ["robotic grasping", "computer vision", "principal component analysis", "Franka Research 3"], "url": "https://adityaabhang.github.io/projects/fr3-grasp-selection.html"}</script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-name">Aditya Abhang</a>
+      <div class="nav-links"><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div>
+      <a href="../index.html#projects" class="back-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All Projects</a>
+    </div>
+  </nav>
+
+  <header class="project-hero">
+    <div class="label">Purdue University, ECET 549 Advanced Computer Vision</div>
+    <h1>Where Should the Gripper Grasp? PCA and Centerline Grasp Selection on a Franka FR3</h1>
+    <div class="meta">Fall 2026 • West Lafayette, IN • With Kevin Biju Mathew • Completed</div>
+    <div class="tags">
+      <span class="tag">Franka FR3</span>
+      <span class="tag">Isaac Sim</span>
+      <span class="tag">Computer Vision</span>
+      <span class="tag">PCA</span>
+      <span class="tag">Point Clouds</span>
+      <span class="tag">Skeletonization</span>
+      <span class="tag">RANSAC</span>
+      <span class="tag">Python</span>
+    </div>
+  </header>
+
+  <div class="project-img-hero">
+    <div class="img-container">
+      <div class="proj-gallery" data-interval="4500">
+        <img src="../media/fr3-grasping/sim-banana.webp" alt="Simulated Franka FR3 picking a banana with the centerline rule, next to the merged point cloud" class="active" />
+        <img src="../media/fr3-grasping/three-rules.webp" alt="Centroid, box and centerline grasp points on the same banana mask" />
+        <img src="../media/fr3-grasping/banana-pipeline.webp" alt="Plastic banana photo, segmented mask and proposed grasp" />
+        <img src="../media/fr3-grasping/results-chart.webp" alt="Simulated pick-and-place successes for each object and grasp rule" />
+        <img src="../media/fr3-grasping/real-arm.webp" alt="Real Franka FR3 runs of the pi0.5 policy, external and wrist cameras" />
+        <div class="gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      </div>
+      <button type="button" class="gallery-pause" aria-label="Pause image slideshow">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <button type="button" class="gallery-arrow gallery-arrow-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="gallery-arrow gallery-arrow-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="flow-wrap" data-reveal>
+    <div class="flow-cap">How it works</div>
+    <p class="flow-sub">One shared grasp core, two ways of getting a mask.</p>
+    <div class="flow" data-reveal-stagger><div class="flow-node io"><b>Sense</b><span>Phone photo, or simulated depth from three views</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>Mask</b><span>Color threshold, or table removal and clustering</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>PCA</b><span>Long axis and elongation ratio</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>Pick a point</b><span>Centroid, box or skeleton centerline</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node out"><b>Check and grasp</b><span>Chord at most 60 mm, then IK, lift, hold, place</span></div></div>
+  </section>
+
+  <article>
+
+    <h2>Overview</h2>
+    <p>This was the final project for ECET 549, Advanced Computer Vision for Sensing and Automation, at Purdue (Fall 2026), done with Kevin Biju Mathew. The question was where a two-finger gripper should grasp an object when the camera and setup are chosen ahead of time. We wrote a small geometric grasp selector with no training and no GPU, tested it on 60 phone photos of plastic fruit, on 48 Jacquard synthetic scenes and in an Isaac Sim model of a Franka Research 3 (FR3) arm, and compared it with a &pi;0.5 policy that ran on the lab's real FR3.</p>
+    <p>The project started as a different one. We planned to use a depth camera to choose the screw length and drive depth for a drone motor mounted on a soft 3-D printed chassis, because a screw that is too long can reach the motor windings. The lab's robot cell could not be modified for that, so we moved to grasping. Both versions rest on the same idea: measure the part well enough that the robot's decision stays simple.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/motor.webp" alt="Drone motor mounted on a 3-D printed chassis arm, the subject of the original project" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">The original project: a drone motor on a soft 3-D printed chassis.</figcaption></figure>
+
+    <h2>Method</h2>
+    <p>Both sensing paths end in a binary object mask that goes to one shared function, and every simulation run that reached the grasp step logged the same hash of that file. The photo path rotates each 3072&times;4080 image, reduces it to 384&times;510 and thresholds saturation and brightness, ignoring the left 30% where orange robot parts always appear. The depth path simulates a D435i-style camera on the hand, views the table from above and from two 45&deg; angles, removes the table with RANSAC, clusters with DBSCAN and requires exactly one cluster.</p>
+    <p>From the mask, principal component analysis gives the long axis and an elongation ratio r. The angle is trusted only when r &ge; 1.5. The jaws close at 90&deg; to the axis, and a grasp is rejected if the chord through the grasp point is wider than 60 mm (the 80 mm Franka Hand opening less 20 mm of clearance). We compared three rules for choosing the grasp point:</p>
+    <p><strong>Centroid:</strong> the mask centroid. <strong>Box:</strong> the centre of the PCA-aligned box. <strong>Centerline:</strong> for elongated masks, thin the mask to a skeleton, take its longest path, smooth it and grasp near mid-length where the chord fits, with the jaws across the local tangent. A banana is the case that motivates it: the average of its pixels sits toward the inner edge and a straight axis does not follow the fruit.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/pipeline.webp" alt="Flow diagram: phone photo or simulated depth views become a binary mask, then PCA, then centroid, box or centerline rule, then a width check and simulated grasp" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Processing pipeline. Both front ends share the grasp core.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/banana-pipeline.webp" alt="A plastic banana photo shown as raw input, segmented mask, and proposed grasp" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Photo pipeline on a plastic banana: input, mask, grasp.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/three-rules.webp" alt="The centroid, box and centerline grasp points drawn on the same banana mask" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">The three point-selection rules on the same banana.</figcaption></figure>
+
+    <h2>Data</h2>
+    <p>60 overhead phone photos (13 bananas, 16 apples, 13 lemons, 18 pears, all plastic), 48 Jacquard synthetic scenes, nine ShapeNetSem shapes plus a block for simulation, and logs from 41 real-arm &pi;0.5 runs. The simulation used seven main objects (three bananas, a carrot, a bottle, a ball and a block) and three harder shapes (hammer, donut, mug).</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/fruits.webp" alt="The four kinds of plastic fruit in the photo set with outline and long axis: banana, apple, lemon, pear" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">The photo set: banana (13), apple (16), lemon (13), pear (18).</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/objects.webp" alt="The ten simulated objects: three bananas, carrot, bottle, ball, block, hammer, donut and mug" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">The ten simulated objects. The last three are the harder shapes.</figcaption></figure>
+
+    <h2>Results</h2>
+    <p><strong>Photos.</strong> An outline was found in all 60 photos. The elongation test passed for all 13 bananas, 2 lemons and 1 pear, and for none of the 16 apples, which is fine because round fruit can be grasped from any side. There is no hand-marked ground truth for the photos, so we did not measure accuracy there. On bananas the centerline point sat a median 0.4 mm from the middle of the fruit's width, against 8.8 mm for the centroid and 11.4 mm for the box, but that is true by construction.</p>
+    <p><strong>Jacquard.</strong> Of 48 scenes, 14 were rejected by the ratio test and 2 failed because two clusters were found. Of 32 proposals, 25 (78%) matched a labelled grasp, which is 52% of all 48 scenes. Each of the 7 misses had a measured cause, and the test copies the label's rectangle size, so it is a sanity check and not a benchmark.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/jacquard.webp" alt="Two Jacquard examples: a pass on a rectangular object and a fail on a lattice object" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Jacquard examples: a pass and a fail.</figcaption></figure>
+    <p><strong>Block pilot.</strong> In the final batch the arm grasped, lifted and held an 80&times;20&times;30 mm block in 20 of 20 randomized runs. The gripper closed a median 0.22 mm (at most 0.81 mm) from the block centre in the table plane. Place was not yet implemented for that batch. Two earlier batches passed 11 and 14 of 20 because of motion time and arm reach.</p>
+    <p><strong>Three rules in simulation.</strong> Five seeded poses per object, the same for every rule, all four stages (grasp, lift, hold, place) scored from true simulator state.</p>
+    <div style="overflow-x:auto;margin:1rem 0;"><table style="border-collapse:collapse;font-size:0.88rem;width:100%;"><thead><tr><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Object</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Centroid</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Box</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Centerline</th></tr></thead><tbody><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Banana a</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">3/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">4/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Banana b</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Banana c</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">4/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Carrot</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Bottle</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">4/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Ball</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Block</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);"><strong>Total, 7 objects</strong></td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);"><strong>26/35</strong></td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);"><strong>29/35</strong></td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);"><strong>31/35</strong></td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Hammer</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">5/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Donut</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Mug</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0/5</td></tr></tbody></table></div>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/results-chart.webp" alt="Bar chart of successful simulated runs out of five for each object and each of the three grasp rules" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Successful runs per object and rule.</figcaption></figure>
+    <p>The centerline rule had the most successes, and on bananas its point was a median 1.2 mm from the true middle against about 20 mm for the other two rules, measured against true geometry. The difference in success is not statistically significant: against the centroid the centerline won 5 and lost 0 on paired poses (exact McNemar p = 0.06). Nine of 70 repeated pose combinations changed outcome between batches, so small gaps should not be read as a ranking.</p>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none"><source src="../media/fr3-grasping/sim_A_detect.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Simulation: detecting the object from the merged point cloud.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none" poster="../media/fr3-grasping/sim-poster.webp"><source src="../media/fr3-grasping/sim_B_pca_grasp_lift.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Simulation: a PCA grasp and lift on the FR3.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none"><source src="../media/fr3-grasping/sim_C_side_view_fallback.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Simulation: side-view fallback.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/sim-banana.webp" alt="Simulated FR3 picking a banana with the centerline rule beside the merged point cloud" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">A simulated pick of banana c with the centerline rule, with the merged point cloud at right.</figcaption></figure>
+    <p><strong>Why runs failed.</strong> Every failed run was logged with a cause. Banana b is 64 to 68 mm wide at its middle, so the straight rules rejected it; the centerline found a 59.5 mm chord about 51 mm along the fruit and then slipped in 4 of 5 lifts, probably because the weight sat off the grasp line (inferred, forces were not logged). On the hammer the box centre was a median 29 mm from the weight centre and it slipped. The donut and mug are 99 to 116 mm across, wider than the hand opens, so the gripper opening decided those results, not the vision.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/sim-hammer.webp" alt="Simulated FR3 gripping a hammer with the box rule, 29 mm from its weight centre" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Box rule on the hammer: the grasp is 29 mm from the weight centre and the hammer slips.</figcaption></figure>
+
+    <h2>The learned policy on the real arm</h2>
+    <p>The &pi;0.5 policy is not our algorithm; it is reported as context. It succeeded in 7 of 41 real-arm trials (the log flagged 8, but in one the joints never moved). The two test days had different settings and cannot be compared. On 9 December, with constant settings, it picked the banana in 6 of 10 runs and the hammer in 1 of 10. The checkpoint, control script and success rule were not recorded. The three clips below are from those runs.</p>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none"><source src="../media/fr3-grasping/vla_A_banana_to_bowl_success.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Real FR3, &pi;0.5 policy: banana to bowl, logged as a success.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none"><source src="../media/fr3-grasping/vla_D_banana_fail_retries.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Real FR3, &pi;0.5 policy: banana, a failed run with retries.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container"><video controls muted playsinline preload="none"><source src="../media/fr3-grasping/vla_E_hammer_fail_no_grasp.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Real FR3, &pi;0.5 policy: hammer, failed without closing the gripper.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/fr3-grasping/real-arm.webp" alt="Two real-arm runs of the pi0.5 policy: a banana success and a hammer failure, each with external and wrist camera frames" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Real-arm runs of the &pi;0.5 policy: external and wrist camera frames.</figcaption></figure>
+
+    <h2>Compute cost</h2>
+    <div style="overflow-x:auto;margin:1rem 0;"><table style="border-collapse:collapse;font-size:0.88rem;width:100%;"><thead><tr><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);"></th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Our grasp core</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">&pi;0.5 policy</th></tr></thead><tbody><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Training</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">none</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">large robot dataset</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Model size</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">9 kB of code</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">about 14 GB weights (fp32)</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Hardware</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1 CPU core</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">GPU (RTX 5080, 16 GB)</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Calls per pick</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">about 600 (10 Hz loop)</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Time per call</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.15 to 0.35 s (measured)</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">not measured</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">Failure explained</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">yes, by a number</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">no</td></tr></tbody></table></div>
+    <p>The grasp core takes a median 150 ms (centroid), 158 ms (box) and 350 ms (centerline) on one laptop CPU core in plain Python and NumPy. The 7 of 41 real-arm result and the 31 of 35 simulation result are not a direct comparison, since one is a real arm and the other a simulator with noise-free depth and assumed friction. What the table does compare directly is the compute each approach needs.</p>
+
+    <h2>Limits</h2>
+    <p>Our method has not moved the real arm. The lab's FR3 was set up for VLA work by another researcher, and we had borrowed it on the condition that we would not change those settings. Simulated depth has no noise or holes, the camera mount, masses and friction are assumed, there are only five runs per object and rule, the photo scale was not checked with a ruler, and the method handles one separated object and one top-down grasp that the gripper can span. Next steps in the report: measure real widths with a ruler, fix the two known failure causes and retest with more trials, calibrate the real FR3 and run one careful grasp, add depth noise in simulation, replace the color threshold with a learned segmentation, search for rim and handle grasps, and rerun the learned policy with recorded settings.</p>
+
+    <h2>Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item"><strong>Python, NumPy, Pillow</strong><span>The grasp core is 9 kB of NumPy</span></div>
+      <div class="tech-item"><strong>Isaac Sim 6.0.0-rc</strong><span>PhysX simulation on dual RTX 5080</span></div>
+      <div class="tech-item"><strong>Franka Research 3</strong><span>Arm model with the Lula IK solver</span></div>
+      <div class="tech-item"><strong>Simulated D435i</strong><span>1280&times;720 depth, 87&deg; field of view</span></div>
+      <div class="tech-item"><strong>RANSAC and DBSCAN</strong><span>Table removal and object clustering</span></div>
+      <div class="tech-item"><strong>Skeletonization</strong><span>Zhang-Suen thinning for the centerline</span></div>
+      <div class="tech-item"><strong>Jacquard, ShapeNetSem</strong><span>Synthetic grasp labels and 3-D shapes</span></div>
+      <div class="tech-item"><strong>&pi;0.5 (openpi)</strong><span>Learned policy on the real arm, for context</span></div>
+    </div>
+
+    <h2>Outcomes</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-card"><div class="stat">20 / 20</div><div class="stat-label">Block pilot runs that grasped, lifted and held (target 18)</div></div>
+      <div class="outcome-card"><div class="stat">31 / 35</div><div class="stat-label">Simulated pick-and-place successes for the centerline rule; 29 box, 26 centroid</div></div>
+      <div class="outcome-card"><div class="stat">1.2 mm</div><div class="stat-label">Median centerline point error on bananas against about 20 mm for the straight rules</div></div>
+      <div class="outcome-card"><div class="stat">0.15 to 0.35 s</div><div class="stat-label">Grasp selection time on one CPU core, no GPU, no training</div></div>
+    </div>
+    <p>The centerline advantage is not statistically significant on five poses per object, and our method has not yet moved the real arm. The real-arm &pi;0.5 result (7 of 41) is context and is not directly comparable to the simulation numbers.</p>
+  </article>
+
+  <div class="project-nav" style="padding-bottom:0.75rem;">
+    <a href="../assets/downloads/fr3-pca-centerline-grasp-selection.pdf" download class="read-more">Download Report <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+  </div>
+  <div class="project-nav">
+    <a href="../index.html#projects">&larr; All Projects</a>
+    <a href="../index.html#projects">Back to Projects &rarr;</a>
+  </div>
+
+  <footer><p>&copy; 2026 Aditya Uday Abhang</p></footer>
+</body>
+</html>

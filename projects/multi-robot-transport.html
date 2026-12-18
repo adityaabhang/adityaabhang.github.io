@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cooperative Multi-Robot Transport — Aditya Abhang</title>
+  <meta name="description" content="Cooperative multi-robot transport planning on a floor plan, comparing policy iteration, value iteration and Q-learning on speed, optimality and cost." />
+  <link rel="canonical" href="https://adityaabhang.github.io/projects/multi-robot-transport.html" />
+  <meta property="og:title" content="Cooperative Multi-Robot Transport — Aditya Abhang" />
+  <meta property="og:description" content="Cooperative multi-robot transport planning on a floor plan, comparing policy iteration, value iteration and Q-learning on speed, optimality and cost." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/projects/multi-robot-transport.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../assets/architecture.css" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_WEBSITE_ID"></script>
   <script defer src="../assets/site.js"></script>
 </head>
 <body>
@@ -22,7 +27,7 @@
   </nav>
 
   <header class="project-hero">
-    <div class="label">Purdue University — Reinforcement Learning Course</div>
+    <div class="label">Purdue University, Reinforcement Learning Course</div>
     <h1>Cooperative Transport Planning for Multi-Robot Systems</h1>
     <div class="meta">Oct – Dec 2025 • West Lafayette, IN • Completed</div>
     <div class="tags">
@@ -57,7 +62,7 @@
   </div>
 
   <section class="flow-wrap" data-reveal>
-    <div class="flow-cap">How it works — the big picture</div>
+    <div class="flow-cap">How it works, the big picture</div>
     <p class="flow-sub">Two robots carry one object through a house while staying locked a fixed distance apart.</p>
     <div class="flow" data-reveal-stagger>
       <div class="flow-node io"><b>Read the map</b><span>Turn a house floor plan into a grid of open and blocked cells.</span></div>
@@ -74,11 +79,11 @@
 
   <article>
     <h2>Overview</h2>
-    <p>This project tackled the classic "piano movers" problem — how do you coordinate two robots carrying a shared payload through a cluttered home environment? The twist: the robots must maintain a fixed inter-agent distance throughout the transport, meaning they can't independently navigate around obstacles. Every move by one robot constrains the other.</p>
+    <p>This project tackled the classic "piano movers" problem, how do you coordinate two robots carrying a shared payload through a cluttered home environment? The twist: the robots must maintain a fixed inter-agent distance throughout the transport, meaning they can't independently navigate around obstacles. Every move by one robot constrains the other.</p>
     <p>The goal was to benchmark model-based dynamic programming against model-free reinforcement learning for this constrained cooperative navigation task, analyzing convergence speed, path optimality, and computational cost across three algorithms: Policy Iteration, Value Iteration, and Q-Learning.</p>
 
     <h2>Methodology</h2>
-    <p><strong>1. Environment Design:</strong> The environment was modeled as a static occupancy grid representing a home floor plan, parsed from DXF architectural drawings. The grid captured walls, furniture, doorways, and narrow passages. Two agents were placed in this grid with a rigid distance constraint — they could only move in tandem, maintaining exact separation.</p>
+    <p><strong>1. Environment Design:</strong> The environment was modeled as a static occupancy grid representing a home floor plan, parsed from DXF architectural drawings. The grid captured walls, furniture, doorways, and narrow passages. Two agents were placed in this grid with a rigid distance constraint, they could only move in tandem, maintaining exact separation.</p>
     <p><strong>2. Algorithm Implementation:</strong> Three algorithms were implemented and benchmarked against each other:</p>
     <ul>
       <li><strong>Policy Iteration:</strong> Full model-based dynamic programming. Iteratively evaluates and improves a policy until convergence. Guarantees optimality but requires complete environment knowledge and is computationally expensive in large state spaces.</li>
@@ -235,9 +240,9 @@
     </div>
 
     <h2>Challenges</h2>
-    <p><strong>State space explosion:</strong> With two agents on a grid, each with position coordinates, the joint state space grows quadratically. Adding the fixed-distance constraint actually helps by pruning many joint states, but the remaining valid state space is still large enough to make convergence slow — especially for Q-Learning, which needed significantly more episodes to reach reasonable policies.</p>
+    <p><strong>State space explosion:</strong> With two agents on a grid, each with position coordinates, the joint state space grows quadratically. Adding the fixed-distance constraint actually helps by pruning many joint states, but the remaining valid state space is still large enough to make convergence slow, especially for Q-Learning, which needed significantly more episodes to reach reasonable policies.</p>
     <p><strong>Narrow passage coordination:</strong> The hardest scenarios involved doorways and tight corridors. The rigid distance constraint meant both agents had to fit through simultaneously, often requiring non-intuitive routing detours that simple heuristics would miss. The DP methods found these optimal detours; Q-Learning took much longer to discover them.</p>
-    <p><strong>Comparing fairly across paradigms:</strong> Model-based and model-free methods have fundamentally different computational profiles — wall-clock time, sample efficiency, and memory usage don't scale the same way. Designing metrics that gave a fair, insightful comparison rather than just declaring one "better" required careful thought about what matters in different deployment scenarios.</p>
+    <p><strong>Comparing fairly across paradigms:</strong> Model-based and model-free methods have fundamentally different computational profiles, wall-clock time, sample efficiency, and memory usage don't scale the same way. Designing metrics that gave a fair, insightful comparison rather than just declaring one "better" required careful thought about what matters in different deployment scenarios.</p>
 
     <h2>Outcomes</h2>
     <div class="outcomes-grid">

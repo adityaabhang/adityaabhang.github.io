@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-Robot System Integration — Aditya Abhang</title>
+  <meta name="description" content="Coordinating two Techman cobot arms and a Fetch mobile robot in a single automated pick-and-place and transport workflow using Node-RED." />
+  <link rel="canonical" href="https://adityaabhang.github.io/minor-projects/ie574-labs/group-project-1.html" />
+  <meta property="og:title" content="Multi-Robot System Integration — Aditya Abhang" />
+  <meta property="og:description" content="Coordinating two Techman cobot arms and a Fetch mobile robot in a single automated pick-and-place and transport workflow using Node-RED." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/minor-projects/ie574-labs/group-project-1.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -69,7 +75,7 @@
   </nav>
 
   <header class="project-hero">
-    <div class="label">IE 574 Industrial Robotics — Group Project 1 · Purdue University · Spring 2026</div>
+    <div class="label">IE 574 Industrial Robotics, Group Project 1 · Purdue University · Spring 2026</div>
     <h1>Multi-Robot System Integration</h1>
     <div class="meta">Build@Scale Lab, LMBS 1263 • Team HALJAMS (Group 7) • Completed</div>
     <div class="tags">
@@ -88,13 +94,13 @@
     <div class="img-container">
       <video src="../../media/ie574-gp1-multi-robot-integration/output_progressive_8c0946c4-ea91-44a0-9571-80a34085f90e.mp4" controls muted loop playsinline
              onerror="this.style.display='none'" style="display:block"></video>
-      <div class="photo-placeholder" style="display:none">Video — 760×360 recommended</div>
+      <div class="photo-placeholder" style="display:none">Video, 760×360 recommended</div>
     </div>
   </div>
 
   <article>
     <h2>Overview</h2>
-    <p>This group project integrated three physically separate robotic systems — two Techman cobot arms and a Fetch Robotics autonomous mobile robot (AMR) — into a single, seamlessly coordinated pick-and-place and material transport workflow executed without human intervention between steps.</p>
+    <p>This group project integrated three physically separate robotic systems, two Techman cobot arms and a Fetch Robotics autonomous mobile robot (AMR), into a single coordinated pick-and-place and material transport workflow executed without human intervention between steps.</p>
     <p>The challenge was not just programming each robot independently, but making them <strong>communicate and hand off tasks to one another in the correct sequence</strong>. Node-RED served as the central orchestration layer: using Modbus TCP to command the cobot arms and HTTP webhooks and triggers to interface with FetchCore, the AMR's cloud fleet management platform.</p>
 
     <div class="highlight">
@@ -104,15 +110,15 @@
     <h2>The Robots</h2>
     <p><strong>Daisey (TM-12S):</strong> A high-speed Techman collaborative robot arm with 12 kg payload and 1300 mm reach. Equipped with an AI-driven vision system. Handled both the initial cup pick-and-place from table to cart, and the final unload back to the table at the end of the cycle.</p>
     <p><strong>Rosie (TM-12):</strong> A Techman TM-12 cobot sharing the same payload and reach as the TM-12S but designed for flexible, adaptive tasks. Used a vacuum pump end-effector to pick up a magnet and precisely drop it into the cup on the cart while Jerry held position at the Rosie station.</p>
-    <p><strong>Jerry (Freight100):</strong> A Fetch Robotics AMR with a 100 kg payload capacity and real-time obstacle avoidance navigation. Responsible for all material transport — docking under the cart, carrying it from Daisey to Rosie and back, and departing autonomously after each handoff.</p>
+    <p><strong>Jerry (Freight100):</strong> A Fetch Robotics AMR with a 100 kg payload capacity and real-time obstacle avoidance navigation. Responsible for all material transport, docking under the cart, carrying it from Daisey to Rosie and back, and departing autonomously after each handoff.</p>
 
     <h2>System Workflow</h2>
-    <p><strong>Task 1 — Daisey picks up the cup:</strong> The cycle begins when an operator clicks the start button in Node-RED. This fires a Modbus request to TM-12S, triggering its pick-and-place routine to lift a cup from the table and set it into the cup holder on the cart.</p>
-    <p><strong>Task 2 — Jerry docks under the cart:</strong> On Daisey's completion signal, Node-RED fires an HTTP trigger to FetchCore, instructing the Freight100 AMR to navigate autonomously under the cart and pick it up for transport.</p>
-    <p><strong>Task 3 — Jerry transports to Rosie:</strong> Jerry navigates to the TM-12 workstation. FetchCore sends a webhook back to Node-RED on arrival, triggering the next step.</p>
-    <p><strong>Task 4 — Rosie loads the magnet:</strong> Rosie's vacuum pump end-effector picks up a magnet and precisely places it inside the cup sitting on the cart.</p>
-    <p><strong>Task 5 — Jerry returns the cart:</strong> Another Node-RED trigger dispatches Jerry back to the original Daisey station with the loaded cart.</p>
-    <p><strong>Task 6 — Daisey unloads the cup:</strong> Daisey executes a final pick-and-place routine, removing the cup from the cart and returning it to the original table position — completing the full autonomous cycle.</p>
+    <p><strong>Task 1, Daisey picks up the cup:</strong> The cycle begins when an operator clicks the start button in Node-RED. This fires a Modbus request to TM-12S, triggering its pick-and-place routine to lift a cup from the table and set it into the cup holder on the cart.</p>
+    <p><strong>Task 2, Jerry docks under the cart:</strong> On Daisey's completion signal, Node-RED fires an HTTP trigger to FetchCore, instructing the Freight100 AMR to navigate autonomously under the cart and pick it up for transport.</p>
+    <p><strong>Task 3, Jerry transports to Rosie:</strong> Jerry navigates to the TM-12 workstation. FetchCore sends a webhook back to Node-RED on arrival, triggering the next step.</p>
+    <p><strong>Task 4, Rosie loads the magnet:</strong> Rosie's vacuum pump end-effector picks up a magnet and precisely places it inside the cup sitting on the cart.</p>
+    <p><strong>Task 5, Jerry returns the cart:</strong> Another Node-RED trigger dispatches Jerry back to the original Daisey station with the loaded cart.</p>
+    <p><strong>Task 6, Daisey unloads the cup:</strong> Daisey executes a final pick-and-place routine, removing the cup from the cart and returning it to the original table position, completing the full autonomous cycle.</p>
 
     <h2>Tech Stack</h2>
     <div class="tech-grid">
@@ -125,7 +131,7 @@
     </div>
 
     <h2>Challenges</h2>
-    <p><strong>Heterogeneous protocol bridging:</strong> The three robots run on entirely different software ecosystems — TMFlow with Modbus, FetchCore with REST webhooks — and there is no native interconnect. Node-RED had to bridge them reliably, handling out-of-order events and timing mismatches without a custom server.</p>
+    <p><strong>Heterogeneous protocol bridging:</strong> The three robots run on entirely different software ecosystems, TMFlow with Modbus, FetchCore with REST webhooks, and there is no native interconnect. Node-RED had to bridge them reliably, handling out-of-order events and timing mismatches without a custom server.</p>
     <p><strong>Reliable task sequencing:</strong> Each of the six tasks depended on the precise completion of the previous one. A delayed Modbus status flag or a late FetchCore webhook could break the chain. Debugging required stepping through each handoff carefully and adding status confirmation checks in Node-RED before triggering the next step.</p>
     <p><strong>Spatial coordination in the lab:</strong> Jerry, Daisey, and Rosie each occupy fixed positions in the Build@Scale lab. The AMR's waypoint annotations in FetchCore, the cobot arm waypoints in TMFlow, and the cup holder geometry on the cart all had to align precisely for every task to succeed.</p>
 
@@ -133,9 +139,9 @@
     <div class="outcomes-grid">
       <div class="outcome-card"><div class="stat">3</div><div class="stat-label">Real robots integrated: TM-12S, TM-12, Freight100</div></div>
       <div class="outcome-card"><div class="stat">6</div><div class="stat-label">Automated task steps with zero human intervention between them</div></div>
-      <div class="outcome-card"><div class="stat">0</div><div class="stat-label">Custom middleware servers — Node-RED handled all integration</div></div>
+      <div class="outcome-card"><div class="stat">0</div><div class="stat-label">Custom middleware servers, Node-RED handled all integration</div></div>
     </div>
-    <p>The full 6-task cycle executed autonomously end-to-end. Node-RED proved that visual flow-based programming is a practical and fast-to-debug orchestration tool for heterogeneous robotic systems — avoiding the need for a traditional middleware server or custom API layer.</p>
+    <p>The full 6-task cycle executed autonomously end-to-end. Node-RED proved that visual flow-based programming is a practical and fast-to-debug orchestration tool for heterogeneous robotic systems, avoiding the need for a traditional middleware server or custom API layer.</p>
   </article>
 
   <div class="project-nav">

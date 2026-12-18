@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Automatic Medicine Dispenser — Aditya Abhang</title>
+  <meta name="description" content="An automatic pill dispenser built around a singulation drum, Raspberry Pi scheduling, jam detection from motor current, and audio and LCD reminders." />
+  <link rel="canonical" href="https://adityaabhang.github.io/projects/medicine-dispenser.html" />
+  <meta property="og:title" content="Automatic Medicine Dispenser — Aditya Abhang" />
+  <meta property="og:description" content="An automatic pill dispenser built around a singulation drum, Raspberry Pi scheduling, jam detection from motor current, and audio and LCD reminders." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/projects/medicine-dispenser.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../assets/architecture.css" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_WEBSITE_ID"></script>
   <script defer src="../assets/site.js"></script>
 </head>
 <body>
@@ -22,9 +27,9 @@
   </nav>
 
   <header class="project-hero">
-    <div class="label">Ignited Innovators of India — National Competition</div>
+    <div class="label">Ignited Innovators of India, National Competition</div>
     <h1>Automatic Medicine Dispenser</h1>
-    <div class="meta">Oct 2023 – Jan 2024 • Pune, India • Completed — Top 5 National Finish</div>
+    <div class="meta">Oct 2023 – Jan 2024 • Pune, India • Completed, Top 5 National Finish</div>
     <div class="tags">
       <span class="tag">SolidWorks</span>
       <span class="tag">Raspberry Pi</span>
@@ -40,7 +45,7 @@
   </div>
 
   <section class="flow-wrap" data-reveal>
-    <div class="flow-cap">How it works — the big picture</div>
+    <div class="flow-cap">How it works, the big picture</div>
     <p class="flow-sub">A benchtop machine releases exactly one correct pill at each scheduled dose time.</p>
     <div class="flow" data-reveal-stagger>
       <div class="flow-node io"><b>Know the schedule</b><span>A Raspberry Pi tracks which pill is due and when.</span></div>
@@ -51,20 +56,20 @@
       <span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
       <div class="flow-node"><b>Dispense</b><span>A gate opens and the pill drops into the cup.</span></div>
       <span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-      <div class="flow-node out"><b>Alert the patient</b><span>Screen and sound announce the dose — and flag any that are missed.</span></div>
+      <div class="flow-node out"><b>Alert the patient</b><span>Screen and sound announce the dose, and flag any that are missed.</span></div>
     </div>
   </section>
 
   <article>
     <h2>Overview</h2>
-    <p>This project was born from a real problem: medication adherence. Patients — particularly the elderly or those on complex multi-drug regimens — frequently miss doses, take incorrect amounts, or confuse medications. We designed and built an automatic medicine dispenser that reliably singulates and dispenses the correct medication at scheduled times, controlled by a Raspberry Pi running Python-based logic.</p>
-    <p>The project was developed for the Ignited Innovators of India national competition, where it earned sponsorship from Eaton India and a Top 5 National finish. The key engineering challenge was the singulation mechanism — reliably isolating and dispensing exactly one pill from a hopper containing pills of varying sizes and shapes.</p>
+    <p>This project was born from a real problem: medication adherence. Patients, particularly the elderly or those on complex multi-drug regimens, frequently miss doses, take incorrect amounts, or confuse medications. We designed and built an automatic medicine dispenser that reliably singulates and dispenses the correct medication at scheduled times, controlled by a Raspberry Pi running Python-based logic.</p>
+    <p>The project was developed for the Ignited Innovators of India national competition, where it earned sponsorship from Eaton India and a Top 5 National finish. The key engineering challenge was the singulation mechanism, reliably isolating and dispensing exactly one pill from a hopper containing pills of varying sizes and shapes.</p>
 
     <h2>Methodology</h2>
-    <p><strong>1. Mechanical Design — Singulation Mechanism:</strong> The core innovation was a custom singulation mechanism designed in SolidWorks. Unlike simple gravity-fed dispensers that jam with irregular pill shapes, our mechanism used a rotating drum with precisely sized pockets. Each pocket captured a single pill regardless of orientation, and a cam-driven gate released it at the correct position. The mechanism went through multiple design iterations — initial prototypes jammed with oval tablets, leading to pocket geometry refinements that accommodated capsules, round tablets, and oblong pills.</p>
+    <p><strong>1. Mechanical Design, Singulation Mechanism:</strong> The core innovation was a custom singulation mechanism designed in SolidWorks. Unlike simple gravity-fed dispensers that jam with irregular pill shapes, our mechanism used a rotating drum with precisely sized pockets. Each pocket captured a single pill regardless of orientation, and a cam-driven gate released it at the correct position. The mechanism went through multiple design iterations, initial prototypes jammed with oval tablets, leading to pocket geometry refinements that accommodated capsules, round tablets, and oblong pills.</p>
     <p><strong>2. Rapid Prototyping &amp; Iteration:</strong> Every mechanical revision was 3D printed for immediate testing. This additive manufacturing approach let us go from CAD change to physical test in hours rather than days. We iterated through five major revisions of the singulation drum alone, each addressing specific failure modes discovered in testing (double dispensing, jamming, pill orientation issues).</p>
     <p><strong>3. Control System:</strong> A Raspberry Pi served as the brain, running Python scripts that managed the dispensing schedule, motor control for the singulation mechanism, and basic user interaction (LCD display showing next scheduled dose, audio alerts for missed medications). The control logic handled edge cases like empty hoppers, jam detection (via current monitoring on the motor), and power recovery after outages.</p>
-    <p><strong>4. Hardware Integration:</strong> The team linked the mechanical dispensing components with electrical actuators, sensors for jam detection and hopper level monitoring, and the Raspberry Pi controller. Getting reliable physical-digital integration — where the software accurately knew the physical state of the mechanism — required careful sensor placement and debouncing logic.</p>
+    <p><strong>4. Hardware Integration:</strong> The team linked the mechanical dispensing components with electrical actuators, sensors for jam detection and hopper level monitoring, and the Raspberry Pi controller. Getting reliable physical-digital integration, where the software accurately knew the physical state of the mechanism, required careful sensor placement and debouncing logic.</p>
 <!-- arch:start -->
 <div class="arch-wrap" data-reveal role="group" aria-labelledby="medicine-dispenser-arch-cap">
   <div class="arch-cap" id="medicine-dispenser-arch-cap">System architecture</div>
@@ -245,15 +250,15 @@
       <div class="tech-item"><strong>SolidWorks</strong><span>Full mechanical design &amp; GD&T drawings</span></div>
       <div class="tech-item"><strong>Raspberry Pi</strong><span>Control logic &amp; scheduling</span></div>
       <div class="tech-item"><strong>Python</strong><span>Motor control, scheduling, UI</span></div>
-      <div class="tech-item"><strong>3D Printing (FDM)</strong><span>Rapid prototyping — 5+ iterations</span></div>
+      <div class="tech-item"><strong>3D Printing (FDM)</strong><span>Rapid prototyping, 5+ iterations</span></div>
       <div class="tech-item"><strong>Sensors</strong><span>Jam detection &amp; hopper monitoring</span></div>
       <div class="tech-item"><strong>DFM Principles</strong><span>Design for eventual mass production</span></div>
     </div>
 
     <h2>Challenges</h2>
-    <p><strong>Pill variability:</strong> Medications come in wildly different shapes — tiny round tablets, large oval caplets, cylindrical capsules, irregularly shaped extended-release formulations. Designing a single mechanism that reliably singulated all of these without redesigning for each drug was the primary engineering challenge. We solved it with adjustable pocket inserts that could be swapped for different pill form factors.</p>
-    <p><strong>Reliability under continuous use:</strong> A medicine dispenser that jams is worse than no dispenser at all — it gives false confidence that medication is being taken. Every mechanical component had to be tested extensively for wear, fatigue, and edge-case failures. 3D printed parts degrade differently than injection-molded ones, so we had to account for material limitations while keeping the prototype functional.</p>
-    <p><strong>Pitching to industry sponsors:</strong> Securing Eaton India's sponsorship required communicating the market potential and technical robustness of the design to a non-technical audience. Translating engineering decisions into business value — cost per unit, target market size, competitive differentiation — was a skill exercise in its own right.</p>
+    <p><strong>Pill variability:</strong> Medications come in wildly different shapes, tiny round tablets, large oval caplets, cylindrical capsules, irregularly shaped extended-release formulations. Designing a single mechanism that reliably singulated all of these without redesigning for each drug was the primary engineering challenge. We solved it with adjustable pocket inserts that could be swapped for different pill form factors.</p>
+    <p><strong>Reliability under continuous use:</strong> A medicine dispenser that jams is worse than no dispenser at all, it gives false confidence that medication is being taken. Every mechanical component had to be tested extensively for wear, fatigue, and edge-case failures. 3D printed parts degrade differently than injection-molded ones, so we had to account for material limitations while keeping the prototype functional.</p>
+    <p><strong>Pitching to industry sponsors:</strong> Securing Eaton India's sponsorship required communicating the market potential and the technical soundness of the design to a non-technical audience. Translating engineering decisions into business value, cost per unit, target market size, competitive differentiation, was a skill exercise in its own right.</p>
 
     <h2>Outcomes</h2>
     <div class="outcomes-grid">
@@ -261,7 +266,7 @@
       <div class="outcome-card"><div class="stat">Eaton India</div><div class="stat-label">Full project sponsorship secured through technical pitch</div></div>
       <div class="outcome-card"><div class="stat">5+</div><div class="stat-label">Design iterations from concept to functional prototype</div></div>
     </div>
-    <p>The project demonstrated the full engineering lifecycle: identifying a real-world problem, designing and iterating a mechanical solution, integrating hardware and software controls, and pitching the result to industry stakeholders. It remains one of the projects I'm most proud of because it touched every part of the engineering stack — from SolidWorks assemblies to Python control scripts to standing in front of Eaton executives and making the case for the product.</p>
+    <p>The project demonstrated the full engineering lifecycle: identifying a real-world problem, designing and iterating a mechanical solution, integrating hardware and software controls, and pitching the result to industry stakeholders. It remains one of the projects I'm most proud of because it touched every part of the engineering stack, from SolidWorks assemblies to Python control scripts to standing in front of Eaton executives and making the case for the product.</p>
   </article>
 
   <div class="project-nav">

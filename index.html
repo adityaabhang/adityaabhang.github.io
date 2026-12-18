@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aditya Abhang - Robotics Engineering Student at Purdue University</title>
-  <meta name="description" content="Portfolio of Aditya Uday Abhang — MS Robotics at Purdue University, graduating May 2027 and seeking full-time roles. Computer Vision, Autonomous Navigation, RL, Robotics." />
+  <meta name="description" content="Aditya Uday Abhang, MS Robotics at Purdue University (graduating May 2027), seeking full-time roles. Projects in computer vision, SLAM, humanoid imitation learning, robotic grasping and autonomous navigation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:title" content="Aditya Uday Abhang — Robotics Engineer" />
   <meta property="og:description" content="MS Robotics at Purdue. Perception, autonomous navigation, and reinforcement learning for real robots. Graduating May 2027, open to full-time roles." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="media/lowlight-slam/cover.jpg" />
+  <meta property="og:image" content="https://adityaabhang.github.io/media/lowlight-slam/cover.jpg" />
+  <link rel="canonical" href="https://adityaabhang.github.io/" />
+  <meta property="og:url" content="https://adityaabhang.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://adityaabhang.github.io/#person","name":"Aditya Uday Abhang","url":"https://adityaabhang.github.io/","jobTitle":"Robotics Engineer","alumniOf":{"@type":"CollegeOrUniversity","name":"Purdue University"},"knowsAbout":["robotics","computer vision","SLAM","motion planning","reinforcement learning","imitation learning","ROS 2"],"sameAs":["https://github.com/adityaabhang","https://linkedin.com/in/adityaabhang","https://scholar.google.com/citations?user=VA9ozfgAAAAJ&hl=en"]},{"@type":"WebSite","@id":"https://adityaabhang.github.io/#website","url":"https://adityaabhang.github.io/","name":"Aditya Abhang, Robotics Engineer","author":{"@id":"https://adityaabhang.github.io/#person"}}]}</script>
   <meta name="theme-color" content="#0F1620" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1620'/%3E%3Cpath d='M8 21V11l8 5 8-5v10' fill='none' stroke='%233A7BBF' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23C77D2E'/%3E%3C/svg%3E" />
   <script defer src="assets/site.js"></script>
@@ -392,11 +396,11 @@
     <h2 class="section-title">Experience</h2>
     <div class="divider"></div>
     <div class="timeline-item" data-reveal>
-      <div class="timeline-header"><h3>IDEAS Lab — Purdue University</h3><span class="timeline-date">Feb 2026 – Present</span></div>
+      <div class="timeline-header"><h3>IDEAS Lab, Purdue University</h3><span class="timeline-date">Feb 2026 – Present</span></div>
       <div class="timeline-sub">Graduate Research • West Lafayette, IN</div>
       <ul>
         <li>Classical feature-based SLAM collapses in extreme low light, so I deployed a learned dense monocular SLAM stack (MASt3R-SLAM + Dark3R) on a Jetson AGX Orin for real-time inference, re-tuning it for a Boston Dynamics Spot's fixed, basic-exposure camera to hold 0.5&nbsp;m ATE at 9&nbsp;FPS</li>
-        <li>The Jetson's unified memory broke nearly every desktop assumption about allocators and inter-process CUDA — out-of-memory crashes with tens of gigabytes still free — so I re-architected the SLAM backend to run as a shared-memory thread instead of a separate process, fixing the crash and cutting a multi-minute startup stall</li>
+        <li>The Jetson's unified memory broke nearly every desktop assumption about allocators and inter-process CUDA (out-of-memory crashes with tens of gigabytes still free), so I re-architected the SLAM backend to run as a shared-memory thread instead of a separate process, fixing the crash and cutting a multi-minute startup stall</li>
         <li>Under-exposed frames could derail tracking outright, so I built a confidence-scaled exposure-preprocessing stage that gains only the frames it's confident are under-exposed (capped at 8&times;) while leaving well-exposed frames bit-for-bit unchanged</li>
         <li>To quantify exactly where that SLAM stack broke down, I built a raw-domain SNR degradation dataset and an ATE/RPE evaluation harness measuring how far into the dark it holds a trajectory</li>
         <li>Dense forest canopies caused frequent full occlusions that broke conventional trackers, so I built a human detection, tracking, and trajectory-prediction pipeline that reconstructs trajectories through those occlusions</li>
@@ -422,6 +426,36 @@
 
     <!-- Main Research & Personal Projects -->
     <div class="projects-grid" data-reveal-stagger>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="media/g1-vla/g1-render-frax.webp" alt="Unitree G1 humanoid rendered in Isaac Sim from retargeted human motion" loading="lazy" />
+        </div>
+        <div class="project-body">
+          <h3>Unitree G1: Retargeted Human Motion and VLA Imitation</h3>
+          <div class="project-meta">CS 593, Purdue • Fall 2026</div>
+          <p>Retargeted 4,553 human motion windows to a 29-DoF G1 with Frax and SOMA, then fine-tuned GR00T N1.7 and &pi;0.5 on them. &pi;0.5 beat a hold-pose baseline on 456 held-out episodes (0.1328 vs 0.2228 rad); GR00T N1.7 did not. Open-loop only, no hardware run.</p>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">Humanoid</span><span class="tag">Isaac Sim</span><span class="tag">VLA</span><span class="tag">Imitation Learning</span></div>
+            <a href="projects/g1-humanoid-vla-imitation.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="media/fr3-grasping/sim-banana.webp" alt="Simulated Franka FR3 picking a banana with a centerline grasp" loading="lazy" />
+        </div>
+        <div class="project-body">
+          <h3>Franka FR3 Grasp Selection with PCA and a Centerline Rule</h3>
+          <div class="project-meta">ECET 549, Purdue • Fall 2026</div>
+          <p>A grasp selector that needs no training and no GPU, tested on 60 photos of plastic fruit, 48 Jacquard scenes and an Isaac Sim FR3. The centerline rule picked bananas a median 1.2 mm from their middle; it did 31 of 35 simulated pick-and-places. Not yet run on the real arm.</p>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Franka FR3</span><span class="tag">Isaac Sim</span><span class="tag">PCA</span></div>
+            <a href="projects/fr3-grasp-selection.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
 
       <div class="project-card">
         <div class="project-img">
@@ -466,7 +500,7 @@
         <div class="project-body">
           <h3>Autonomous Drone Navigation &amp; Human Tracking</h3>
           <div class="project-meta">IDEAS Lab, Purdue • Feb 2026 – Present</div>
-          <p>A custom quadrotor I CAD-designed, wired, and soldered from the ground up, running a human tracking and trajectory-prediction pipeline bridged to the SUPER LiDAR planner so it follows a person through dense forest — holding a standoff, extrapolating through occlusions, and backing off when too close — without ever overriding obstacle avoidance.</p>
+          <p>A custom quadrotor I CAD-designed, wired, and soldered from the ground up, running a human tracking and trajectory-prediction pipeline bridged to the SUPER LiDAR planner so it follows a person through dense forest, holding a standoff, extrapolating through occlusions, and backing off when too close, without ever overriding obstacle avoidance.</p>
           <div class="project-footer">
             <div class="tags"><span class="tag" data-skill="SolidWorks">CAD</span><span class="tag" data-skill="Computer Vision">CV</span><span class="tag" data-skill="ROS / ROS2">ROS2</span></div>
             <a href="projects/drone-navigation.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -482,7 +516,7 @@
         <div class="project-body">
           <h3>Multi-Robot Warehouse Kitting &amp; Fulfillment</h3>
           <div class="project-meta">IE 574, Purdue • Spring 2026</div>
-          <p>Simulation-based multi-robot warehouse system in CoppeliaSim — five coordinated robots (UR10, PioneerP3DX+UR5, KUKA youBot, UR10 cobot) orchestrated by a centralized PLC-style coordinator using request-busy-done signaling.</p>
+          <p>Simulation-based multi-robot warehouse system in CoppeliaSim, five coordinated robots (UR10, PioneerP3DX+UR5, KUKA youBot, UR10 cobot) orchestrated by a centralized PLC-style coordinator using request-busy-done signaling.</p>
           <div class="project-footer">
             <div class="tags"><span class="tag">CoppeliaSim</span><span class="tag">Lua</span><span class="tag">Multi-Robot</span><span class="tag">Coordination</span></div>
             <a href="projects/ie574-warehouse-kitting.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -563,7 +597,7 @@
 
     <!-- IE 574 Industrial Robotics Group Projects -->
     <div class="projects-subsection">
-      <div class="subsection-label">IE 574 Industrial Robotics — Group Projects</div>
+      <div class="subsection-label">IE 574 Industrial Robotics, Group Projects</div>
       <div class="projects-grid" data-reveal-stagger>
 
         <div class="project-card">
@@ -590,7 +624,7 @@
           <div class="project-body">
             <h3>Imitation Learning for Robot Manipulation</h3>
             <div class="project-meta">IE 574, Purdue • Spring 2026</div>
-            <p>Built the full imitation learning pipeline on a real SO-ARM101 dual-arm platform — collected teleoperation demos, trained a visuomotor policy with LeRobot, and deployed it for autonomous pick-and-place.</p>
+            <p>Built the full imitation learning pipeline on a real SO-ARM101 dual-arm platform, collected teleoperation demos, trained a visuomotor policy with LeRobot, and deployed it for autonomous pick-and-place.</p>
             <div class="project-footer">
               <div class="tags"><span class="tag">Imitation Learning</span><span class="tag">LeRobot</span><span class="tag" data-skill="PyTorch">PyTorch</span><span class="tag">Real Robot</span></div>
               <a href="minor-projects/ie574-labs/group-project-2.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -603,7 +637,7 @@
 
     <!-- IE 574 Simulation Labs -->
     <div class="projects-subsection">
-      <div class="subsection-label">IE 574 Industrial Robotics — Simulation Labs</div>
+      <div class="subsection-label">IE 574 Industrial Robotics, Simulation Labs</div>
       <div class="projects-grid" data-reveal-stagger>
 
         <div class="project-card">
@@ -627,7 +661,7 @@
 
     <!-- ECE-569 Intro to Robotics Labs -->
     <div class="projects-subsection">
-      <div class="subsection-label">ECE 569 Intro to Robotics — Simulation Labs</div>
+      <div class="subsection-label">ECE 569 Intro to Robotics, Simulation Labs</div>
       <div class="projects-grid" data-reveal-stagger>
 
         <div class="project-card">
@@ -648,6 +682,29 @@
 
       </div>
     </div>
+
+    <!-- ECE 661 Computer Vision coursework -->
+    <div class="projects-subsection">
+      <div class="subsection-label">ECE 661 Computer Vision, Coursework</div>
+      <div class="projects-grid" data-reveal-stagger>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="media/ece661/hw11-disparity.webp" alt="Disparity maps from ECE 661 homework 11, before and after semi-global matching" loading="lazy" />
+        </div>
+        <div class="project-body">
+          <h3>Computer Vision Coursework (12 Assignments)</h3>
+          <div class="project-meta">ECE 661, Purdue • Fall 2026</div>
+          <p>Homographies, interest points and matching, RANSAC, camera calibration, epipolar geometry, stereo, AdaBoost, ISOMAP and graph cuts, across twelve assignments.</p>
+          <div class="project-footer">
+            <div class="tags"><span class="tag">Multi-View Geometry</span><span class="tag">Calibration</span><span class="tag">RANSAC</span></div>
+            <a href="minor-projects/ece661-cv/index-ece661.html" class="read-more">View All Assignments <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
   </section>
 
   <section id="education" class="fade-in">
@@ -655,11 +712,11 @@
     <h2 class="section-title">Education</h2>
     <div class="divider"></div>
     <div class="edu-card" data-reveal>
-      <div><h3>Purdue University</h3><div class="degree">MS in Engineering — Robotics / Interdisciplinary Engineering</div><div class="coursework">Motion Planning · Reinforcement Learning · Industrial Robotics · IoT Integration · Intro to Robotics</div></div>
+      <div><h3>Purdue University</h3><div class="degree">MS in Engineering, Robotics / Interdisciplinary Engineering</div><div class="coursework">Motion Planning · Reinforcement Learning · Industrial Robotics · IoT Integration · Intro to Robotics</div></div>
       <div class="edu-right"><div class="date">Aug 2025 – May 2027</div><div class="gpa">GPA: 3.67 / 4.0</div></div>
     </div>
     <div class="edu-card" data-reveal>
-      <div><h3>Savitribai Phule Pune University</h3><div class="degree">BE Mechanical Engineering — Honors in System Engineering</div></div>
+      <div><h3>Savitribai Phule Pune University</h3><div class="degree">BE Mechanical Engineering, Honors in System Engineering</div></div>
       <div class="edu-right"><div class="date">Aug 2020 – May 2024</div><div class="gpa">GPA: 3.2 / 4.0</div></div>
     </div>
   </section>

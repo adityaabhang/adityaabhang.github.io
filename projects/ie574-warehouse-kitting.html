@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-Robot Warehouse Kitting &amp; Fulfillment — IE 574 | Aditya Abhang</title>
+  <meta name="description" content="A CoppeliaSim warehouse kitting system with five coordinated robots, a central coordinator using request-busy-done signals, and order tracking at tray unload." />
+  <link rel="canonical" href="https://adityaabhang.github.io/projects/ie574-warehouse-kitting.html" />
+  <meta property="og:title" content="Multi-Robot Warehouse Kitting &amp;amp; Fulfillment — IE 574 | Aditya Abhang" />
+  <meta property="og:description" content="A CoppeliaSim warehouse kitting system with five coordinated robots, a central coordinator using request-busy-done signals, and order tracking at tray unload." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/projects/ie574-warehouse-kitting.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../assets/architecture.css" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_WEBSITE_ID"></script>
   <script defer src="../assets/site.js"></script>
 </head>
 <body>
@@ -22,7 +27,7 @@
   </nav>
 
   <header class="project-hero">
-    <div class="label">Purdue University — IE 574 Industrial Robotics</div>
+    <div class="label">Purdue University, IE 574 Industrial Robotics</div>
     <h1>Multi-Robot Warehouse Kitting &amp; Fulfillment</h1>
     <div class="meta">Spring 2026 • West Lafayette, IN • Group 7 (6 members)</div>
     <div class="tags">
@@ -52,7 +57,7 @@
   </div>
 
   <section class="flow-wrap" data-reveal>
-    <div class="flow-cap">How it works — the big picture</div>
+    <div class="flow-cap">How it works, the big picture</div>
     <p class="flow-sub">Five robots and one coordinator turn a kit list into a packed tray, with no human in the loop.</p>
     <div class="flow" data-reveal-stagger>
       <div class="flow-node io"><b>Order in</b><span>A kit list says which parts each tray needs.</span></div>
@@ -73,8 +78,8 @@
 
 
     <h2>What Did I Do?</h2>
-    <p>I was responsible for the <strong>Pick-and-Place Robot (UR10)</strong> workflow — the upstream station that inspects incoming parts via color vision and sorts them into the correct producer bins. This involved designing the full state machine for the robot: detecting part color using a CoppeliaSim vision sensor, computing bin placement coordinates, executing the pick-and-place motion sequence, and signaling completion back to the central coordinator.</p>
-    <p>Beyond my individual robot, I contributed to system-level architecture decisions: the coordinator design, the request-busy-done signal protocol, and the order tracking logic that ensures fulfillment counts are only incremented at the final tray unloading stage — not at intermediate transport steps.</p>
+    <p>I was responsible for the <strong>Pick-and-Place Robot (UR10)</strong> workflow, the upstream station that inspects incoming parts via color vision and sorts them into the correct producer bins. This involved designing the full state machine for the robot: detecting part color using a CoppeliaSim vision sensor, computing bin placement coordinates, executing the pick-and-place motion sequence, and signaling completion back to the central coordinator.</p>
+    <p>Beyond my individual robot, I contributed to system-level architecture decisions: the coordinator design, the request-busy-done signal protocol, and the order tracking logic that only increments fulfillment counts at the final tray unloading stage, not at intermediate transport steps.</p>
 
     <h2>Problem Statement</h2>
     <p>Modern warehouse kitting and fulfillment systems face increasing pressure to respond to changing demand, shorter delivery expectations, and stricter accuracy requirements. Traditional kitting processes often rely on fixed workflows, manual handling, or isolated automation that becomes inefficient when demand shifts suddenly or disruptions occur.</p>
@@ -83,13 +88,13 @@
     <h2>System Architecture</h2>
     <p>The simulated system uses a <strong>coordinator-based control structure</strong> that resembles real PLC-based industrial systems. Five robotic subsystems operate under a single supervisory coordinator:</p>
     <ul>
-      <li><strong>Parts Producer</strong> — Demand-driven part generation with spawn area validation</li>
-      <li><strong>Pick-and-Place Robot (UR10)</strong> — Vision-based color inspection and sorting into producer bins</li>
-      <li><strong>Mobile Robot 1 (PioneerP3DX + UR5)</strong> — Upstream bin transport from producer to kitting station</li>
-      <li><strong>Mobile Robot 2 (KUKA youBot)</strong> — Downstream bin transport from kitting to delivery preparation</li>
-      <li><strong>Cobot (UR10)</strong> — Final part unloading into shipping trays and empty bin removal</li>
+      <li><strong>Parts Producer</strong>, Demand-driven part generation with spawn area validation</li>
+      <li><strong>Pick-and-Place Robot (UR10)</strong>, Vision-based color inspection and sorting into producer bins</li>
+      <li><strong>Mobile Robot 1 (PioneerP3DX + UR5)</strong>, Upstream bin transport from producer to kitting station</li>
+      <li><strong>Mobile Robot 2 (KUKA youBot)</strong>, Downstream bin transport from kitting to delivery preparation</li>
+      <li><strong>Cobot (UR10)</strong>, Final part unloading into shipping trays and empty bin removal</li>
     </ul>
-    <p>The central <strong>Coordinator</strong> manages system state, assigns work, monitors robot status, and ensures reliable handoffs between stations. No robot communicates directly with another — all sequencing flows through the coordinator.</p>
+    <p>The central <strong>Coordinator</strong> manages system state, assigns work, monitors robot status, and manages handoffs between stations. No robot communicates directly with another, all sequencing flows through the coordinator.</p>
 <!-- arch:start -->
 <div class="arch-wrap" data-reveal role="group" aria-labelledby="ie574-warehouse-kitting-arch-cap">
   <div class="arch-cap" id="ie574-warehouse-kitting-arch-cap">System architecture</div>
@@ -244,7 +249,7 @@
     <p>This three-phase handshake prevents overlapping claims on work items and provides reliable feedback. Each robot implements a local state machine that responds only to coordinator-issued requests, reducing local autonomy in favor of traceability.</p>
 
     <h3>Order Tracking &amp; Completion Logic</h3>
-    <p>Order progress is managed exclusively by the supervisory layer. Original order quantities are preserved while active remaining quantities are decremented during fulfillment. Completion is defined only at the point of final tray unloading — not at earlier transport stages — preventing false completion states where parts have been produced or moved but not yet delivered.</p>
+    <p>Order progress is managed exclusively by the supervisory layer. Original order quantities are preserved while active remaining quantities are decremented during fulfillment. Completion is defined only at the point of final tray unloading, not at earlier transport stages, preventing false completion states where parts have been produced or moved but not yet delivered.</p>
 
     <h2>Key Contributions</h2>
     <ul>
@@ -258,7 +263,7 @@
     <h2>Design Highlights</h2>
 
     <h3>Coordinator-Based Architecture</h3>
-    <p>The architecture separates system-level decision-making from robot-level execution. The coordinator maintains shared system state and tracks bin status throughout the workflow. This structure improves traceability, simplifies debugging, and ensures consistency across the full process by giving one authoritative source of truth for work assignments and robot availability.</p>
+    <p>The architecture separates system-level decision-making from robot-level execution. The coordinator maintains shared system state and tracks bin status throughout the workflow. This structure improves traceability, simplifies debugging, and keeps the whole process consistent by giving one authoritative source of truth for work assignments and robot availability.</p>
 
     <h3>Demand-Driven Part Generation</h3>
     <p>The Parts Producer generates parts only when active orders exist and the spawn area is confirmed clear. This avoids inventory buildup and keeps the simulation aligned with the downstream fulfillment rate. Simpler part geometries (cuboids, cylinders) were used instead of complex polygonal shapes after finding that intricate geometry caused unstable physics behavior in CoppeliaSim.</p>
@@ -282,7 +287,7 @@
       <li><strong>Demand-driven production</strong> proved more realistic and better aligned with the fulfillment sequence than uncontrolled random spawning</li>
       <li><strong>System success depends on coordinated timing and signal discipline</strong> across all interacting subsystems, not isolated task execution</li>
       <li>The <strong>request-busy-done structure is sufficient</strong> for reliable inter-station handoffs without direct robot-to-robot communication</li>
-      <li><strong>Downstream transport</strong> (Mobile Robot 2) requires precise interaction between mobile base, arm, gripper, and station geometry — repeatability depends on well-defined physical interfaces and disciplined operating conditions</li>
+      <li><strong>Downstream transport</strong> (Mobile Robot 2) requires precise interaction between mobile base, arm, gripper, and station geometry, repeatability depends on well-defined physical interfaces and disciplined operating conditions</li>
       <li><strong>Centralized order tracking</strong> improved consistency and preserved system state integrity across the full workflow</li>
     </ul>
 
@@ -292,7 +297,7 @@
       <li>Complex polygonal part shapes caused unstable physics; simpler cuboid and cylinder geometries improved simulation reliability</li>
       <li>Mobile Robot 2 grasping required iterative tuning of gripper range, approach vectors, stopping distance, and staging height</li>
       <li>The hardest implementation work was not high-level sequencing but matching robot motion, object geometry, and station interfaces precisely enough to achieve repeatable execution</li>
-      <li>Signal naming conventions required strict team-wide agreement — even minor mismatches in naming or timing broke inter-station handoffs</li>
+      <li>Signal naming conventions required strict team-wide agreement, even minor mismatches in naming or timing broke inter-station handoffs</li>
     </ul>
 
     <h3>Scope &amp; Assumptions</h3>
@@ -307,7 +312,7 @@
     <p>These assumptions are appropriate for a proof-of-concept study but define the limits of generalization to real-world deployment.</p>
 
     <h2>Team Members</h2>
-    <p>Group 7 — IE 574 Industrial Robotics, Spring 2026, Purdue University</p>
+    <p>Group 7, IE 574 Industrial Robotics, Spring 2026, Purdue University</p>
     <div class="team-grid">
       <div class="team-member">
         <strong>Aditya Abhang</strong>

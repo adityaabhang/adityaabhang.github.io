@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE 661 Computer Vision Coursework — Aditya Abhang</title>
+  <meta name="description" content="Coursework for ECE 661 Computer Vision at Purdue, Fall 2026: homographies, interest points, RANSAC, camera calibration, epipolar geometry, stereo, AdaBoost, ISOMAP and graph cuts across twelve homework assignments." />
+  <link rel="canonical" href="https://adityaabhang.github.io/minor-projects/ece661-cv/index-ece661.html" />
+  <meta property="og:title" content="ECE 661 Computer Vision Coursework — Aditya Abhang" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/minor-projects/ece661-cv/index-ece661.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"ECE 661 Computer Vision","provider":{"@type":"CollegeOrUniversity","name":"Purdue University"},"description":"Twelve homework assignments covering projective geometry, interest points, robust estimation, calibration, multi-view geometry and recognition.","url":"https://adityaabhang.github.io/minor-projects/ece661-cv/index-ece661.html"}</script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-name">Aditya Abhang</a>
+      <div class="nav-links">
+        <a href="../../index.html#skills">Skills</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="https://github.com/adityaabhang">GitHub</a>
+      </div>
+      <a href="../../index.html#projects" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        All Projects
+      </a>
+    </div>
+  </nav>
+
+  <header class="project-hero">
+    <div class="label">ECE 661, Computer Vision</div>
+    <h1>Computer Vision Coursework</h1>
+    <div class="meta">Fall 2026 • Purdue University • 12 homework assignments</div>
+    <div class="tags">
+      <span class="tag">Multi-View Geometry</span>
+      <span class="tag">Camera Calibration</span>
+      <span class="tag">Feature Matching</span>
+      <span class="tag">RANSAC</span>
+      <span class="tag">Stereo</span>
+      <span class="tag">Python</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="highlight">
+      <p><strong>12 assignments</strong>, the course went from 2-D projective geometry to camera calibration, two-view reconstruction and recognition. Several assignments required writing the core algorithm myself, for example the homography and the warp in homework 2, without OpenCV.</p>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="progress-label">12 / 12 Assignments Complete</div>
+
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-num">01</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Homogeneous coordinates and 2-D projective geometry</h3>
+        <p>Points and lines in homogeneous coordinates, cross products for lines and intersections.</p>
+        <div class="tags"><span class="tag">Homogeneous coords</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">02</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Homography estimation and image warping</h3>
+        <p>Estimating a homography from point correspondences between views of a plane, and inverse warping with my own code (no OpenCV warp).</p>
+        <div class="tags"><span class="tag">Homography</span><span class="tag">Inverse warp</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">03</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Removing projective and affine distortion</h3>
+        <p>Point-to-point, two-step (vanishing line, then affine) and one-step rectification of a plane.</p>
+        <div class="tags"><span class="tag">Vanishing line</span><span class="tag">Rectification</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">04</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Edges, 3-D projective geometry, absolute conic</h3>
+        <p>Edge detection, points, lines and planes in 3-D homogeneous coordinates, the 3-D transformation hierarchy and the absolute conic.</p>
+        <div class="tags"><span class="tag">Edge detection</span><span class="tag">3-D geometry</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">05</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Interest points and matching</h3>
+        <p>Scale space and the LoG pyramid, Harris corners, SIFT and SURF, SuperPoint, and SSD and NCC similarity measures.</p>
+        <div class="tags"><span class="tag">Harris</span><span class="tag">SIFT</span><span class="tag">SuperPoint</span><span class="tag">SSD / NCC</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">06</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Robust estimation of homographies</h3>
+        <p>Linear least squares (SVD and pseudoinverse forms), RANSAC for false correspondences, and nonlinear refinement.</p>
+        <div class="tags"><span class="tag">Least squares</span><span class="tag">RANSAC</span><span class="tag">Refinement</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">07</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Segmentation with morphology</h3>
+        <p>Otsu thresholding, erosion and dilation, connected components, distance transforms, watershed, and a comparison with SAM 3.</p>
+        <div class="tags"><span class="tag">Otsu</span><span class="tag">Watershed</span><span class="tag">Morphology</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">08</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Texture and color</h3>
+        <p>RGB, HSI and L*a*b* color spaces, local binary patterns, GLCM attributes, and VGG-19 features with Gram matrices for texture synthesis.</p>
+        <div class="tags"><span class="tag">LBP</span><span class="tag">Color spaces</span><span class="tag">Gram matrix</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">09</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Camera calibration</h3>
+        <p>The projection matrix P = KR[I | -C], camera pose from a ground-plane homography, and Zhang's calibration from checkerboard images with nonlinear refinement.</p>
+        <div class="tags"><span class="tag">Zhang calibration</span><span class="tag">Camera pose</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">10</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Hough transform and epipolar geometry</h3>
+        <p>Hough transform for lines, circles and ellipses, the fundamental and essential matrices, epipoles and epipolar lines.</p>
+        <div class="tags"><span class="tag">Hough</span><span class="tag">Fundamental matrix</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">11</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Two-view reconstruction and stereo</h3>
+        <p>Fundamental-matrix refinement, rectification, triangulation, projective-to-affine reconstruction, semi-global matching for dense disparity, PCA and LDA.</p>
+        <div class="tags"><span class="tag">Triangulation</span><span class="tag">SGM</span><span class="tag">PCA / LDA</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">12</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Classification, manifolds and graph cuts</h3>
+        <p>AdaBoost with Haar features and a cascade, decision trees, manifold clustering and ISOMAP, and graph-cut segmentation (Felzenszwalb-Huttenlocher, normalized cut).</p>
+        <div class="tags"><span class="tag">AdaBoost</span><span class="tag">ISOMAP</span><span class="tag">Graph cuts</span></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem;">Selected results</h2>
+    <figure style="margin:1.25rem 0;"><img src="../../media/ece661/hw5-sift-matches.webp" alt="SIFT keypoint matches between two overlapping aerial images" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Homework 5: SIFT matches between two overlapping images.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../../media/ece661/hw11-disparity.webp" alt="Disparity from block matching next to semi-global matching with eight directions" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Homework 11: disparity from the best match per pixel, and after semi-global matching (8 directions, P1 = 8, P2 = 32).</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../../media/ece661/hw11-reconstruction.webp" alt="Projective reconstruction compared with the reconstruction from the known cameras, from two viewpoints" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Homework 11: projective reconstruction (top) against the reconstruction from the known cameras (bottom).</figcaption></figure>
+  </article>
+
+  <footer><p>&copy; 2026 Aditya Uday Abhang</p></footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unitree G1 Humanoid: Retargeted Human Motion and VLA Imitation — Aditya Abhang</title>
+  <meta name="description" content="CS 593 project at Purdue: retargeting AMASS human motion to a 29-DoF Unitree G1 with Frax and SOMA, then fine-tuning GR00T N1.7 and pi0.5 on 4,553 episodes and testing them on 456 held-out episodes." />
+  <link rel="canonical" href="https://adityaabhang.github.io/projects/g1-humanoid-vla-imitation.html" />
+  <meta property="og:title" content="Unitree G1 Humanoid: Retargeted Human Motion and VLA Imitation — Aditya Abhang" />
+  <meta property="og:description" content="CS 593 project at Purdue: retargeting AMASS human motion to a 29-DoF Unitree G1 with Frax and SOMA, then fine-tuning GR00T N1.7 and pi0.5 on 4,553 episodes and testing them on 456 held-out episodes." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/projects/g1-humanoid-vla-imitation.html" />
+  <meta property="og:image" content="https://adityaabhang.github.io/media/g1-vla/g1-render-frax.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0F1620" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../assets/architecture.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "From Human Motion to Humanoid Skills: Evaluating Retargeted Demonstrations and Vision-Language-Action Imitation on Unitree G1", "author": [{"@type": "Person", "name": "Aditya Uday Abhang", "url": "https://adityaabhang.github.io/"}, {"@type": "Person", "name": "Apoorva Vashisth"}, {"@type": "Person", "name": "Kevin Biju Mathew"}, {"@type": "Person", "name": "Aaron Melvin Remedios"}], "datePublished": "2026-12", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://adityaabhang.github.io/"}, "about": ["humanoid robotics", "motion retargeting", "imitation learning", "vision-language-action models"], "url": "https://adityaabhang.github.io/projects/g1-humanoid-vla-imitation.html"}</script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-name">Aditya Abhang</a>
+      <div class="nav-links"><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div>
+      <a href="../index.html#projects" class="back-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All Projects</a>
+    </div>
+  </nav>
+
+  <header class="project-hero">
+    <div class="label">Purdue University, CS 593 Imitation Learning for Robotics</div>
+    <h1>From Human Motion to Humanoid Skills: Retargeting and VLA Imitation on Unitree G1</h1>
+    <div class="meta">Fall 2026 • West Lafayette, IN • Team of four • Completed</div>
+    <div class="tags">
+      <span class="tag">Unitree G1</span>
+      <span class="tag">Isaac Sim</span>
+      <span class="tag">GR00T N1.7</span>
+      <span class="tag">&pi;0.5</span>
+      <span class="tag">LeRobot</span>
+      <span class="tag">Motion Retargeting</span>
+      <span class="tag">Imitation Learning</span>
+      <span class="tag">Python</span>
+    </div>
+  </header>
+
+  <div class="project-img-hero">
+    <div class="img-container">
+      <div class="proj-gallery" data-interval="4500">
+        <img src="../media/g1-vla/g1-render-frax.webp" alt="Isaac Sim rendering of a Frax-retargeted motion on the Unitree G1 humanoid" class="active" />
+        <img src="../media/g1-vla/pipeline.webp" alt="Pipeline from AMASS motion capture to retargeted G1 episodes and VLA fine-tuning" />
+        <img src="../media/g1-vla/rmse-by-activity.webp" alt="GR00T N1.7 error against a hold-pose baseline for each activity" />
+        <img src="../media/g1-vla/training-loss.webp" alt="GR00T N1.7 training loss over 10,000 steps" />
+        <div class="gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      </div>
+      <button type="button" class="gallery-pause" aria-label="Pause image slideshow">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <button type="button" class="gallery-arrow gallery-arrow-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="gallery-arrow gallery-arrow-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="flow-wrap" data-reveal>
+    <div class="flow-cap">How it works</div>
+    <p class="flow-sub">Human motion capture in, held-out joint-action error out.</p>
+    <div class="flow" data-reveal-stagger><div class="flow-node io"><b>AMASS motion</b><span>4,553 labeled SMPL-H windows</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>Retarget</b><span>Frax or SOMA inverse kinematics to a 29-DoF G1</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>Render</b><span>Isaac Sim, 15 Hz, packed as LeRobot episodes</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node"><b>Fine-tune</b><span>GR00T N1.7 and &pi;0.5 on 4,097 episodes</span></div><span class="flow-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="flow-node out"><b>Evaluate</b><span>Open-loop error on 456 held-out episodes</span></div></div>
+  </section>
+
+  <article>
+
+    <h2>Overview</h2>
+    <p>Four of us built a pipeline that takes human motion-capture data and turns it into demonstrations for a Unitree G1 humanoid, then fine-tuned two vision-language-action (VLA) models on those demonstrations: NVIDIA GR00T N1.7 and Physical Intelligence's &pi;0.5. The question we started with was how well pretrained VLA policies can learn dynamic whole-body G1 skills from retargeted human motion, and when reinforcement learning would be needed on top. In practice the hard part became getting any imitation policy to work, so the report covers that first stage only. We did not measure what RL adds, and we did not run either policy in closed loop or on the robot.</p>
+    <p>The project is the final report for CS 593, Imitation Learning for Robotics, at Purdue (Fall 2026). My co-authors are Apoorva Vashisth, Kevin Biju Mathew and Aaron Melvin Remedios.</p>
+
+    <h2>Methodology</h2>
+    <p><strong>1. From the midterm to a larger pipeline.</strong> The midterm retargeted ten AMASS clips (1,620 frames at 30 Hz) with General Motion Retargeting. The motions looked right in playback, but uncorrected trajectories had up to 7.56 cm of foot penetration and peak joint speeds of 31.05 rad/s. A simple MuJoCo PD pose-holding check fell in about 0.54 to 0.66 seconds. That pushed us to build a larger pipeline. An intermediate attempt on Isaac Lab's 23-DoF G1 did not share the zero pose and joint limits of the solver URDF, and joints were clipped in about 64% of frames, so we moved to a 29-DoF G1 whose joint names, zero pose and limits match.</p>
+    <p><strong>2. Data.</strong> We used 4,553 windows from AMASS SMPL-H recordings: 415,142 frames at 15 Hz, about 7.69 hours, in ten categories (boxing, crawl, dancing, lunge, run, squat, stand-up, throw, walk, walk pick). Only 911 windows (20.0%) have a confident label, so the task text is noisy supervision. The set is imbalanced: walking alone is 2,782 windows, or 61.1%.</p>
+    <p><strong>3. Two retargeters.</strong> Frax reconstructs each clip into 14 target-bone poses and solves inverse kinematics on the CPU for all 29 joints; the 4,553 windows took about three minutes. SOMA, using a ROBOTIS fork of NVIDIA's code, runs GPU inverse kinematics with feet stabilization, joint-limit clamping and smoothing, and took about 2.5 hours. These are processing times, not a controlled solver benchmark, and we did not compare the two on foot slip or stability. All policy results use the Frax data.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/pipeline.webp" alt="Data pipeline from AMASS SMPL-H motion windows through Frax or SOMA retargeting, Isaac Sim rendering and LeRobot packaging to GR00T N1.7 and pi0.5 evaluation" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Data pipeline. Frax and SOMA are alternative branches; only the Frax branch was used to train and evaluate policies.</figcaption></figure>
+    <p><strong>4. Rendering and packaging.</strong> Each retargeted motion is rendered in Isaac Sim with the 29-DoF G1 and a following camera at 1280&times;720, 15 Hz. The robot is shifted vertically so its lowest foot touches the ground; that is a geometry fix, not a balance or contact check. Episodes are stored in LeRobot v2.1 format: one front camera video, a 33-dimensional state (29 joint angles plus a root quaternion), a 29-dimensional joint-position action and a text instruction.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/g1-render-frax.webp" alt="Frame from the Isaac Sim rendering of a Frax-retargeted motion on the 29-DoF Unitree G1" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">A frame from the Frax-derived G1 rendering. This is visual evidence only, not a balance or contact test.</figcaption></figure>
+    <p><strong>5. Split and evaluation.</strong> To keep near-duplicate windows from the same recording out of both sides, we split by source recording: 4,097 training episodes (372,898 frames) and 456 validation episodes (42,244 frames) with no shared recordings. Each policy predicts 16 future joint targets and we report error in radians against the ground truth. A hold-current-pose baseline predicts the current joint angles for every future step.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/class-counts.webp" alt="Bar chart of episode counts per activity category, with walk far above the rest" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Episodes per activity. Walking dominates.</figcaption></figure>
+    <p><strong>6. Models.</strong> GR00T N1.7 was fine-tuned from the public 3B checkpoint with a custom embodiment config, a frozen vision-language backbone, 10,000 steps, batch size 1, on one A100 40 GB. &pi;0.5 was fine-tuned with openpi from the base checkpoint with all parameters trainable, 30,000 steps, batch size 32, on two A100 80 GB GPUs, with the 10,000-step checkpoint also evaluated. The two runs do not have matched training budgets, so the comparison tests whether the data and evaluation can support accurate prediction at all, not which architecture is better.</p>
+
+    <h2>Retargeting comparison</h2>
+    <p>The same motion windows, retargeted three ways and rendered on the 29-DoF G1 in Isaac Sim at 15 Hz. The panels are, left to right, General Motion Retargeting (GMR, the method from the midterm), Frax and SOMA. The policy results below use only the Frax data. These are visual comparisons: we did not measure foot sliding, joint speeds or physical stability for any of them, and the renders are kinematic playback with the foot grounded, not physics simulation.</p>
+<figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-walk.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Walk</strong> (walk, 2.5 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-run.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Run</strong> (run, 5.5 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-squat.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Squat</strong> (squat, 3.5 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-lunge.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Lunge</strong> (lunge, 13 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-throw.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Throw</strong> (throw, 4 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-crawl.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Crawl</strong> (crawl, 4 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:18.75%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/retarget-boxing.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Boxing</strong> (boxing, 19 s). Left to right: GMR, Frax, SOMA.</figcaption></figure>
+
+    <h2>Midterm versus final</h2>
+    <p>The midterm used General Motion Retargeting on ten curated clips at 30 Hz. Its renders looked recognizable, but the report measured up to 7.56 cm of foot penetration, peak joint speeds of 31.05 rad/s, and a pose-holding test that fell in about 0.54 to 0.66 seconds. The three lunges below were in both stages: each midterm clip is a sub-span of a final window from the same CMU recording, so I trimmed the Frax and SOMA renders to the same span of the recording. The midterm renders are 30 Hz and the final ones 15 Hz, and the camera and scene differ a little. This is a visual comparison only. We did not measure foot sliding or stability for any of these, so it shows what changed in the pipeline, not which retarget is more physically correct.</p>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:56.25%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/midterm-vs-final-lunge-11.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Lunge, CMU 144_11</strong>. Top left: human mesh. Top right: midterm GMR retarget. Bottom left: final Frax. Bottom right: final SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:56.25%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/midterm-vs-final-lunge-17.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Lunge, CMU 144_17</strong>. Top left: human mesh. Top right: midterm GMR retarget. Bottom left: final Frax. Bottom right: final SOMA.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><div class="video-container" style="padding-bottom:56.25%;"><video controls muted loop playsinline preload="none"><source src="../media/g1-vla/midterm-vs-final-lunge-18.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;"><strong>Lunge, CMU 144_18</strong>. Top left: human mesh. Top right: midterm GMR retarget. Bottom left: final Frax. Bottom right: final SOMA.</figcaption></figure>
+
+    <h2>Results</h2>
+    <p>Errors are frame-weighted over the 456 held-out episodes. Lower is better.</p>
+    <div style="overflow-x:auto;margin:1rem 0;"><table style="border-collapse:collapse;font-size:0.88rem;width:100%;"><thead><tr><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Metric</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">GR00T N1.7 (10k)</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">&pi;0.5 (10k)</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">&pi;0.5 (30k)</th><th style="text-align:left;padding:0.4rem 0.6rem;border-bottom:2px solid var(--border);">Hold position</th></tr></thead><tbody><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">RMSE (rad)</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1.3566</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.1576</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.1328</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.2228</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">MSE (rad&sup2;)</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1.8405</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.0248</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.0176</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.0497</td></tr><tr><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">MAE (rad)</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">1.0871</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.0897</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.0735</td><td style="padding:0.4rem 0.6rem;border-bottom:1px solid var(--border);">0.1306</td></tr></tbody></table></div>
+    <p>GR00T N1.7 finished training, but its error is about 6.1 times the baseline's RMSE, and it is high across all ten activities. &pi;0.5 on the same split beats the baseline at both checkpoints. At 30,000 steps it beats the baseline on every activity except dancing and stand-up, which have one and two validation episodes. All of this is open-loop prediction from recorded observations.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/rmse-by-activity.webp" alt="Bar chart of GR00T N1.7 RMSE versus the hold-position baseline for each of ten activities; the model is far above the baseline in every category" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">GR00T N1.7 against the hold baseline, by activity.</figcaption></figure>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/training-loss.webp" alt="Line chart of GR00T N1.7 training loss over 10,000 steps, falling slowly from about 1.0 to about 0.96" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">GR00T N1.7 training loss over 10,000 steps. The loss fell about 4.9%, which showed the optimizer moving but not useful predictions.</figcaption></figure>
+
+    <h2>Why GR00T N1.7 failed</h2>
+    <p>We ran controlled tests to separate data problems from pipeline problems. Encoding and decoding ground-truth action chunks gave zero error. Strict action masking at inference changed little, and 10, 20 or 50 denoising steps instead of 4 did not help. The same poor accuracy showed up on training and validation frames, and the action-head weights had changed from initialization. Changing only the random seed for a fixed observation moved the predicted actions by about 1.92 rad on average, while changing the observation at a fixed seed moved the normalized prediction by only about 0.004. The first and final normalized noise were correlated at about 0.958. Together this points to weak conditioning on the observation, though we did not isolate the exact cause.</p>
+    <p>A 1,000-step run on a single 289-frame boxing episode also failed to fit three sampled training frames (about 1.36 rad against 0.12 to 0.27 rad for holding pose). Because &pi;0.5 trained on the same data, labels, split and protocol does beat the baseline, the failure belongs to our GR00T N1.7 pipeline and not to the demonstrations. We make no claim about GR00T N1.7 in general.</p>
+    <figure style="margin:1.25rem 0;"><img src="../media/g1-vla/memorization.webp" alt="Bar chart of GR00T RMSE at three training frames from the single-episode run, all near 1.36 rad, against a much lower hold-position baseline" loading="lazy" style="width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;" /><figcaption style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.4rem;">Single-episode test: error stayed near 1.36 rad on all three sampled frames.</figcaption></figure>
+
+    <h2>Limits and next steps</h2>
+    <p>Nothing here shows stable physical execution. The Frax-versus-SOMA comparison is incomplete, 80% of labels are low confidence, we ran one seed and no hyperparameter sweeps, and the GR00T N1.7 padding and masking path was only altered at inference, not retrained as an ablation. Next steps in the report, in order: an instrumented single-batch flow-matching test for GR00T N1.7, a longer single-episode fit, a matched-budget comparison with &pi;0.5, better labels and balanced sampling, a matched Frax and SOMA comparison, and closed-loop evaluation of &pi;0.5 in Isaac Sim before testing the original imitation-versus-RL question.</p>
+
+    <h2>Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item"><strong>Unitree G1 (29-DoF)</strong><span>Target humanoid</span></div>
+      <div class="tech-item"><strong>AMASS / SMPL-H</strong><span>Human motion-capture source</span></div>
+      <div class="tech-item"><strong>Frax and SOMA</strong><span>Inverse-kinematics retargeting</span></div>
+      <div class="tech-item"><strong>Isaac Sim</strong><span>Rendering the retargeted motions</span></div>
+      <div class="tech-item"><strong>LeRobot v2.1</strong><span>Episode format for both models</span></div>
+      <div class="tech-item"><strong>GR00T N1.7</strong><span>3B VLA, frozen backbone, Isaac GR00T</span></div>
+      <div class="tech-item"><strong>&pi;0.5 (openpi, JAX)</strong><span>Full fine-tune from the base checkpoint</span></div>
+      <div class="tech-item"><strong>NVIDIA A100</strong><span>40 GB and 2&times;80 GB training runs</span></div>
+    </div>
+
+    <h2>Outcomes</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-card"><div class="stat">4,553</div><div class="stat-label">Rendered G1 episodes, 415,142 frames (about 7.69 h at 15 Hz)</div></div>
+      <div class="outcome-card"><div class="stat">0.1328 rad</div><div class="stat-label">&pi;0.5 held-out RMSE at 30k steps, against 0.2228 for holding pose</div></div>
+      <div class="outcome-card"><div class="stat">1.3566 rad</div><div class="stat-label">GR00T N1.7 held-out RMSE; it did not beat the baseline</div></div>
+      <div class="outcome-card"><div class="stat">0 shared</div><div class="stat-label">Source recordings between train and validation</div></div>
+    </div>
+    <p>No closed-loop or hardware run was done, so these numbers do not show dynamic humanoid control, and the RL comparison from the original proposal was not carried out.</p>
+  </article>
+
+  <div class="project-nav" style="padding-bottom:0.75rem;">
+    <a href="../assets/downloads/g1-retargeting-vla-imitation.pdf" download class="read-more">Download Report <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+  </div>
+  <div class="project-nav">
+    <a href="../index.html#projects">&larr; All Projects</a>
+    <a href="fr3-grasp-selection.html">Next: Franka FR3 Grasp Selection &rarr;</a>
+  </div>
+
+  <footer><p>&copy; 2026 Aditya Uday Abhang</p></footer>
+</body>
+</html>

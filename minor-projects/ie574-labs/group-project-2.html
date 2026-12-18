@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Imitation Learning for Robot Manipulation — Aditya Abhang</title>
+  <meta name="description" content="Imitation learning on a real SO-ARM101 dual-arm platform: teleoperation demos, a LeRobot visuomotor policy and autonomous pick-and-place." />
+  <link rel="canonical" href="https://adityaabhang.github.io/minor-projects/ie574-labs/group-project-2.html" />
+  <meta property="og:title" content="Imitation Learning for Robot Manipulation — Aditya Abhang" />
+  <meta property="og:description" content="Imitation learning on a real SO-ARM101 dual-arm platform: teleoperation demos, a LeRobot visuomotor policy and autonomous pick-and-place." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/minor-projects/ie574-labs/group-project-2.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -69,7 +75,7 @@
   </nav>
 
   <header class="project-hero">
-    <div class="label">IE 574 Industrial Robotics — Group Project 2 · Purdue University · Spring 2026</div>
+    <div class="label">IE 574 Industrial Robotics, Group Project 2 · Purdue University · Spring 2026</div>
     <h1>Imitation Learning for Robot Manipulation</h1>
     <div class="meta">DUDL 3443, Purdue University • Team HALJAMS (Group 7) • SO-ARM101 Platform</div>
     <div class="tags">
@@ -88,14 +94,14 @@
     <div class="img-container">
       <video src="../../media/ie574-gp2-imitation-learning/output_progressive_096c6217-4cea-46b2-a8f2-1942c177a51b.mp4" controls muted loop playsinline
              onerror="this.style.display='none'" style="display:block"></video>
-      <div class="photo-placeholder" style="display:none">Video — 760×360 recommended</div>
+      <div class="photo-placeholder" style="display:none">Video, 760×360 recommended</div>
     </div>
   </div>
 
   <article>
     <h2>Overview</h2>
     <p>This project put the complete imitation learning pipeline into practice on a real robot. Using the SO-ARM101 dual-arm teleoperation platform and HuggingFace's LeRobot framework, the team collected human-demonstrated pick-and-place trajectories, trained a visuomotor policy on those demonstrations, and deployed the learned policy autonomously on the physical follower arm.</p>
-    <p>Rather than hand-coding motion sequences or writing explicit control logic, the robot learned the task <strong>entirely from observation</strong> — mapping camera images and joint states directly to control actions via a trained neural network.</p>
+    <p>Rather than hand-coding motion sequences or writing explicit control logic, the robot learned the task <strong>entirely from observation</strong>, mapping camera images and joint states directly to control actions via a trained neural network.</p>
 
     <div class="highlight">
       <p><strong>Full pipeline:</strong> Calibrate motors → Teleoperate and record demonstrations → Train visuomotor policy with LeRobot → Run inference on the real robot → Evaluate pick-and-place performance.</p>
@@ -106,11 +112,11 @@
     <p>The platform includes 3D-printed structural parts, Feetech serial bus servo motors, a motor control board, USB communication cables, table clamps, and an RGB camera for visual observations during training and inference. Group 7's dedicated unit was located in DUDL 3443 with access granted for a two-week window.</p>
 
     <h2>Methodology</h2>
-    <p><strong>Step 1 — Motor Calibration:</strong> All servo joints on both leader and follower arms were calibrated using LeRobot's built-in calibration routines, ensuring accurate position measurement and command execution across the full range of motion.</p>
-    <p><strong>Step 2 — Teleoperation Setup:</strong> Configured real-time leader-to-follower joint mirroring over USB. Practiced the pick-and-place task manually to validate responsiveness and confirm the arm geometry was consistent with the target object position.</p>
-    <p><strong>Step 3 — Dataset Collection:</strong> Recorded multiple demonstration episodes using LeRobot's dataset pipeline. Each episode captured synchronized RGB camera frames and robot joint state readings as the operator guided the leader arm through the pick-and-place motion.</p>
-    <p><strong>Step 4 — Policy Training:</strong> Trained a visuomotor imitation learning policy in PyTorch using the recorded dataset. Weights and Biases was used for experiment tracking. The policy learned to map visual observations and robot state directly to joint control commands.</p>
-    <p><strong>Step 5 — Inference and Evaluation:</strong> Deployed the trained policy on the follower arm for autonomous execution. The robot predicted joint actions from camera input at each timestep, executing the pick-and-place task without any teleoperation input.</p>
+    <p><strong>Step 1, Motor Calibration:</strong> All servo joints on both leader and follower arms were calibrated using LeRobot's built-in calibration routines, which gave accurate position measurement and command execution across the full range of motion.</p>
+    <p><strong>Step 2, Teleoperation Setup:</strong> Configured real-time leader-to-follower joint mirroring over USB. Practiced the pick-and-place task manually to validate responsiveness and confirm the arm geometry was consistent with the target object position.</p>
+    <p><strong>Step 3, Dataset Collection:</strong> Recorded multiple demonstration episodes using LeRobot's dataset pipeline. Each episode captured synchronized RGB camera frames and robot joint state readings as the operator guided the leader arm through the pick-and-place motion.</p>
+    <p><strong>Step 4, Policy Training:</strong> Trained a visuomotor imitation learning policy in PyTorch using the recorded dataset. Weights and Biases was used for experiment tracking. The policy learned to map visual observations and robot state directly to joint control commands.</p>
+    <p><strong>Step 5, Inference and Evaluation:</strong> Deployed the trained policy on the follower arm for autonomous execution. The robot predicted joint actions from camera input at each timestep, executing the pick-and-place task without any teleoperation input.</p>
 
     <h2>Tech Stack</h2>
     <div class="tech-grid">
@@ -126,16 +132,16 @@
 
     <h2>Challenges</h2>
     <p><strong>Demonstration quality directly determines policy quality:</strong> Unlike simulation, real-robot demonstrations are not repeatable by replay. Jerky or inconsistent operator motions produced noisy training data that directly degraded policy performance. Consistent, smooth demonstrations required deliberate practice before recording.</p>
-    <p><strong>Physical variability:</strong> Minor differences in object placement, lighting, and camera angle between training and test time caused inference failures. This highlighted how sensitive visuomotor policies are to distribution shift — a challenge that simulation environments typically hide.</p>
+    <p><strong>Physical variability:</strong> Minor differences in object placement, lighting, and camera angle between training and test time caused inference failures. This highlighted how sensitive visuomotor policies are to distribution shift, a challenge that simulation environments typically hide.</p>
     <p><strong>Hardware reliability:</strong> Servo calibration drift, cable tension affecting joint positions, and USB communication latency introduced subtle inconsistencies. These required hardware-level debugging that would not appear in a simulated experiment.</p>
 
     <h2>Outcomes</h2>
     <div class="outcomes-grid">
-      <div class="outcome-card"><div class="stat">Real</div><div class="stat-label">Deployed on physical hardware — not simulation</div></div>
+      <div class="outcome-card"><div class="stat">Real</div><div class="stat-label">Deployed on physical hardware, not simulation</div></div>
       <div class="outcome-card"><div class="stat">End-to-end</div><div class="stat-label">Full pipeline: collect → train → deploy → evaluate</div></div>
       <div class="outcome-card"><div class="stat">LeRobot</div><div class="stat-label">Hands-on with HuggingFace's robot learning framework</div></div>
     </div>
-    <p>The policy successfully executed pick-and-place autonomously from camera input alone. The most lasting insight: <strong>data quality is as important as model architecture</strong>. Careful, deliberate demonstration collection is the non-negotiable foundation of effective imitation learning — a lesson that translates directly to real-world physical AI deployment.</p>
+    <p>The policy successfully executed pick-and-place autonomously from camera input alone. The most lasting insight: <strong>data quality is as important as model architecture</strong>. Careful, deliberate demonstration collection is the non-negotiable foundation of effective imitation learning, a lesson that translates directly to real-world physical AI deployment.</p>
   </article>
 
   <div class="project-nav">
