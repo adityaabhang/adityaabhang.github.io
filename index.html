@@ -742,6 +742,12 @@
             <span class="tag" data-skill="Sensor Fusion">Sensor Fusion</span>
             <span class="tag" data-skill="Real-time Systems">Real-time Systems</span>
             <span class="tag" data-skill="Multi-Agent Systems">Multi-Agent Systems</span>
+            <span class="tag" data-skill="Motion Retargeting">Motion Retargeting</span>
+            <span class="tag" data-skill="Grasp Selection">Grasp Selection</span>
+            <span class="tag" data-skill="Point Cloud Processing">Point Cloud Processing</span>
+            <span class="tag" data-skill="Multi-View Geometry">Multi-View Geometry</span>
+            <span class="tag" data-skill="Camera Calibration">Camera Calibration</span>
+            <span class="tag" data-skill="Feature Matching">Feature Matching</span>
           </div>
         </div>
       </div>
@@ -759,11 +765,12 @@
             <span class="tag" data-skill="Object Tracking">Object Tracking</span>
             <span class="tag" data-skill="Semantic Segmentation">Semantic Segmentation</span>
             <span class="tag" data-skill="Imitation Learning">Imitation Learning</span>
+            <span class="tag" data-skill="VLM">VLM</span>
+            <span class="tag" data-skill="VLA">VLA</span>
           </div>
           <div class="tags tags-secondary">
             <span class="tags-secondary-label">Exploring</span>
-            <span class="tag tag-ghost" data-skill="VLM">VLM</span>
-            <span class="tag tag-ghost" data-skill="VLA">VLA</span>
+            <span class="tag tag-ghost" data-skill="WAM">WAM</span>
           </div>
         </div>
       </div>
@@ -784,6 +791,7 @@
             <span class="tag" data-skill="Grafana">Grafana</span>
             <span class="tag" data-skill="Lua">Lua</span>
             <span class="tag" data-skill="Node-RED">Node-RED</span>
+            <span class="tag" data-skill="LeRobot">LeRobot</span>
           </div>
           <div class="tags tags-secondary">
             <span class="tags-secondary-label">Exploring</span>
@@ -858,6 +866,22 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="9" rx="2.5"/><path d="M12 9V5.5M9.5 5.5h5"/><circle cx="9.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><path d="M3 12.5v3M21 12.5v3"/></svg>
         Unitree Go1
       </span>
+      <span class="tag platform-chip" data-skill="UR5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="9" rx="2.5"/><path d="M12 9V5.5M9.5 5.5h5"/><circle cx="9.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><path d="M3 12.5v3M21 12.5v3"/></svg>
+        UR5
+      </span>
+      <span class="tag platform-chip" data-skill="Freight100">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="9" rx="2.5"/><path d="M12 9V5.5M9.5 5.5h5"/><circle cx="9.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><path d="M3 12.5v3M21 12.5v3"/></svg>
+        Freight100
+      </span>
+      <span class="tag platform-chip" data-skill="Omron TM12S">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="9" rx="2.5"/><path d="M12 9V5.5M9.5 5.5h5"/><circle cx="9.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><path d="M3 12.5v3M21 12.5v3"/></svg>
+        Omron TM12S
+      </span>
+      <span class="tag platform-chip" data-skill="Omron TM12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="9" rx="2.5"/><path d="M12 9V5.5M9.5 5.5h5"/><circle cx="9.5" cy="13.5" r="1.1"/><circle cx="14.5" cy="13.5" r="1.1"/><path d="M3 12.5v3M21 12.5v3"/></svg>
+        Omron TM12
+      </span>
     </div>
   </section>
 
@@ -885,10 +909,13 @@
       ],
       "Computer Vision": [
         { name: "Autonomous Drone Navigation", desc: "Multi-object tracking pipeline for human subjects through dense forest environments", link: "projects/drone-navigation.html" },
-        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "RGB-D camera fusion for terrain classification and dynamic costmap generation", link: "projects/terrain-path-planning.html" }
+        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "RGB-D camera fusion for terrain classification and dynamic costmap generation", link: "projects/terrain-path-planning.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "PCA long axis and skeleton centerline from an object mask to choose a two-finger grasp point", link: "projects/fr3-grasp-selection.html" },
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Homographies, interest points, rectification, epipolar geometry, stereo and segmentation across 12 assignments", link: "minor-projects/ece661-cv/index-ece661.html" }
       ],
       "Robotic Perception": [
-        { name: "Autonomous Drone Navigation", desc: "LiDAR and RGB sensor fusion for obstacle detection in unstructured terrain", link: "projects/drone-navigation.html" }
+        { name: "Autonomous Drone Navigation", desc: "LiDAR and RGB sensor fusion for obstacle detection in unstructured terrain", link: "projects/drone-navigation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Simulated hand-mounted depth camera from three views, table removal and clustering to isolate one object for grasping", link: "projects/fr3-grasp-selection.html" }
       ],
       "SLAM": [
         { name: "Low-Light Dense Monocular SLAM on Jetson", desc: "Learned dense monocular SLAM stack (MASt3R-SLAM + Dark3R) ported to Jetson AGX Orin for real-time low-light operation", link: "projects/low-light-slam.html" }
@@ -923,7 +950,8 @@
       "Machine Learning": [
         { name: "TDS Plasma Cutting Monitoring", desc: "Threshold matching and ML-based classification of plasma cut sheet thickness", link: "projects/tds-plasma-monitoring.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Semantic segmentation for drivable vs. non-drivable terrain classification", link: "projects/terrain-path-planning.html" },
-        { name: "Imitation Learning for Robot Manipulation", desc: "Imitation learning from teleoperation demonstrations for pick-and-place tasks", link: "minor-projects/ie574-labs/group-project-2.html" }
+        { name: "Imitation Learning for Robot Manipulation", desc: "Imitation learning from teleoperation demonstrations for pick-and-place tasks", link: "minor-projects/ie574-labs/group-project-2.html" },
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "AdaBoost with Haar features, decision trees, PCA and LDA, ISOMAP manifold clustering", link: "minor-projects/ece661-cv/index-ece661.html" }
       ],
       "Object Tracking": [
         { name: "Autonomous Drone Navigation", desc: "ByteTrack and BoT-SORT based multi-object tracking through heavy occlusions", link: "projects/drone-navigation.html" }
@@ -933,19 +961,28 @@
       ],
       "Imitation Learning": [
         { name: "Imitation Learning for Robot Manipulation", desc: "Teleoperation demos and visuomotor policy training with LeRobot on a real SO-ARM101 platform", link: "minor-projects/ie574-labs/group-project-2.html" },
-        { name: "Upcoming Project", desc: "Humanoid imitation learning with VLA/VLM policies", link: null }
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Built 4,553 G1 demonstrations from retargeted human motion and fine-tuned two policies on them; open-loop evaluation against a hold-pose baseline, no closed-loop or hardware run", link: "projects/g1-humanoid-vla-imitation.html" }
       ],
       "VLM": [
-        { name: "Upcoming Project", desc: "Vision-language grounding for an upcoming humanoid imitation-learning project", link: null }
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Vision-language backbones inside the fine-tuned policies: Cosmos-Reason2 (Qwen3-VL based) in GR00T N1.7 and PaliGemma in π0.5", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Vision-language backbone (PaliGemma) inside the π0.5-DROID policy run on the lab FR3", link: "projects/fr3-grasp-selection.html" }
       ],
       "VLA": [
-        { name: "Upcoming Project", desc: "Vision-language-action policies for an upcoming humanoid imitation-learning project", link: null }
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Vision-language-action models: fine-tuned GR00T N1.7 and π0.5 on G1 episodes; π0.5 beat a hold-pose baseline open-loop, GR00T N1.7 did not", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Vision-language-action model: π0.5-DROID run on the lab FR3 (7 of 41 runs succeeded) as the learned baseline for a training-free grasp selector", link: "projects/fr3-grasp-selection.html" }
+      ],
+      "WAM": [
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "World action models (WAM) in the humanoid imitation project", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "World action models (WAM) in the computer-vision grasping project", link: "projects/fr3-grasp-selection.html" }
       ],
       "Python": [
         { name: "Autonomous Drone Navigation", desc: "Core CV pipeline for tracking and the planner bridge", link: "projects/drone-navigation.html" },
         { name: "TDS Plasma Cutting Monitoring", desc: "Sensor data collection, processing, and thickness classification", link: "projects/tds-plasma-monitoring.html" },
         { name: "Cooperative Multi-Robot Transport", desc: "RL algorithm implementation and grid-world simulation", link: "projects/multi-robot-transport.html" },
-        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Segmentation inference and navigation stack integration", link: "projects/terrain-path-planning.html" }
+        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Segmentation inference and navigation stack integration", link: "projects/terrain-path-planning.html" },
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeting, rendering and LeRobot dataset packaging for 4,553 G1 episodes", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Training-free grasp core in plain Python and NumPy, 0.15 to 0.35 s per call on one CPU core", link: "projects/fr3-grasp-selection.html" },
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Assignment code, including my own homography estimation and inverse warp without OpenCV", link: "minor-projects/ece661-cv/index-ece661.html" }
       ],
       "C++": [{ name: "Autonomous Drone Navigation", desc: "Performance-critical components of the real-time navigation stack", link: "projects/drone-navigation.html" }],
       "Rust": [
@@ -962,13 +999,18 @@
       ],
       "NumPy": [
         { name: "Cooperative Multi-Robot Transport", desc: "Grid-world representations and matrix operations for RL algorithms", link: "projects/multi-robot-transport.html" },
-        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Numerical processing of sensor data and costmap arrays", link: "projects/terrain-path-planning.html" }
+        { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Numerical processing of sensor data and costmap arrays", link: "projects/terrain-path-planning.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "The whole grasp selector (PCA, chord check, centerline) is about 9 kB of NumPy", link: "projects/fr3-grasp-selection.html" }
       ],
       "Git": [{ name: "All Projects", desc: "Version control and collaborative development across all project work", link: "#projects" }],
       "Grafana": [{ name: "TDS Plasma Cutting Monitoring", desc: "Real-time dashboards visualizing acoustic data, current readings, and thickness classification", link: "projects/tds-plasma-monitoring.html" }],
       "Lua": [{ name: "Multi-Robot Warehouse Kitting & Fulfillment", desc: "CoppeliaSim scripting for a five-robot coordinated pick-and-place workflow", link: "projects/ie574-warehouse-kitting.html" }],
       "Node-RED": [{ name: "Multi-Robot System Integration", desc: "Orchestrated a 6-task pick-and-place and transport workflow across two cobots and an AMR", link: "minor-projects/ie574-labs/group-project-1.html" }],
-      "Nvidia Isaac Sim": [{ name: "Autonomous Drone Navigation", desc: "Simulation environment for testing navigation algorithms", link: "projects/drone-navigation.html" }],
+      "Nvidia Isaac Sim": [
+        { name: "Autonomous Drone Navigation", desc: "Simulation environment for testing navigation algorithms", link: "projects/drone-navigation.html" },
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Rendered retargeted motions on a 29-DoF G1 with a following camera at 15 Hz (kinematic playback, not physics)", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Franka FR3 with a simulated D435i depth camera; grasp, lift, hold and place scored from simulator state", link: "projects/fr3-grasp-selection.html" }
+      ],
       "Gazebo": [
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Full simulation environment for closed-loop navigation testing", link: "projects/terrain-path-planning.html" },
         { name: "Intro to Robotics ROS Simulation Labs (4 Labs)", desc: "ROS2/Gazebo simulation for a Universal Robots arm", link: "minor-projects/ece569-labs/index-ece569.html" },
@@ -1015,7 +1057,8 @@
         { name: "Maharajashree Industrial Solutions", desc: "Overview exposure to PLC-driven automation during the packaging cell build (not hands-on programming)", link: null }
       ],
       "Kinematics & Dynamics": [
-        { name: "Intro to Robotics ROS Simulation Labs (4 Labs)", desc: "Forward/inverse kinematics, trajectory planning, and Jacobian analysis for a UR arm", link: "minor-projects/ece569-labs/index-ece569.html" }
+        { name: "Intro to Robotics ROS Simulation Labs (4 Labs)", desc: "Forward/inverse kinematics, trajectory planning, and Jacobian analysis for a UR arm", link: "minor-projects/ece569-labs/index-ece569.html" },
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Inverse-kinematics retargeting of human motion to all 29 joints of the G1 with Frax and SOMA", link: "projects/g1-humanoid-vla-imitation.html" }
       ],
       "Control Systems (PID)": [
         { name: "Autonomous Drone Navigation", desc: "PID tuning for flight control and stabilization", link: "projects/drone-navigation.html" }
@@ -1031,11 +1074,46 @@
         { name: "Maharajashree Industrial Solutions", desc: "Tolerance stack-up considerations for the packaging cell mechanism", link: null },
         { name: "BE Mechanical Engineering (Bachelor's)", desc: "Applied across coursework and project design work", link: null }
       ],
+      "Motion Retargeting": [
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeted AMASS human motion to a 29-DoF G1 with Frax and SOMA, after a midterm with General Motion Retargeting (GMR); compared visually, not on stability", link: "projects/g1-humanoid-vla-imitation.html" }
+      ],
+      "Grasp Selection": [
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Compared centroid, box and centerline grasp points; centerline had 31 of 35 simulated successes, not statistically significant (paired McNemar p = 0.06); not yet run on the real arm", link: "projects/fr3-grasp-selection.html" }
+      ],
+      "Point Cloud Processing": [
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Merged simulated depth from three views, RANSAC table removal and DBSCAN clustering", link: "projects/fr3-grasp-selection.html" }
+      ],
+      "Multi-View Geometry": [
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Homographies, rectification, fundamental and essential matrices, triangulation and semi-global matching stereo", link: "minor-projects/ece661-cv/index-ece661.html" }
+      ],
+      "Camera Calibration": [
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Zhang's calibration from checkerboard images with nonlinear refinement, and camera pose from a ground-plane homography", link: "minor-projects/ece661-cv/index-ece661.html" }
+      ],
+      "Feature Matching": [
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Harris, SIFT, SURF and SuperPoint interest points, SSD and NCC matching, RANSAC to reject false correspondences", link: "minor-projects/ece661-cv/index-ece661.html" }
+      ],
+      "LeRobot": [
+        { name: "Imitation Learning for Robot Manipulation", desc: "Visuomotor policy training with the LeRobot framework on a real SO-ARM101 platform", link: "minor-projects/ie574-labs/group-project-2.html" },
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Packed 4,553 rendered G1 episodes in LeRobot v2.1 format (camera video, 33-D state, 29-D action, text instruction)", link: "projects/g1-humanoid-vla-imitation.html" }
+      ],
       "Boston Dynamics Spot": [
         { name: "Low-Light Dense Monocular SLAM on Jetson", desc: "Re-tuned the SLAM pipeline for a Spot-mounted fixed-exposure camera", link: "projects/low-light-slam.html" }
       ],
+      "UR5": [
+        { name: "Multi-Robot Warehouse Kitting & Fulfillment", desc: "UR5 on a PioneerP3DX base in a CoppeliaSim multi-robot warehouse (simulation)", link: "projects/ie574-warehouse-kitting.html" },
+        { name: "Intro to Robotics ROS Simulation Labs (4 Labs)", desc: "ROS2/Gazebo simulation of a Universal Robots arm", link: "minor-projects/ece569-labs/index-ece569.html" }
+      ],
+      "Freight100": [
+        { name: "Multi-Robot System Integration", desc: "Freight100 AMR ("Jerry") docked under the cart and carried it between the two cobots, triggered from Node-RED through FetchCore", link: "minor-projects/ie574-labs/group-project-1.html" }
+      ],
+      "Omron TM12S": [
+        { name: "Multi-Robot System Integration", desc: "TM-12S cobot ("Daisey") ran the cup pick-and-place and the final unload, triggered over Modbus from Node-RED", link: "minor-projects/ie574-labs/group-project-1.html" }
+      ],
+      "Omron TM12": [
+        { name: "Multi-Robot System Integration", desc: "TM-12 cobot ("Rosie") used a vacuum end-effector to drop a magnet into the cup while the Freight100 held position", link: "minor-projects/ie574-labs/group-project-1.html" }
+      ],
       "Unitree G1 Humanoid": [
-        { name: "Upcoming Project", desc: "Humanoid imitation learning with VLA/VLM policies", link: null }
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeted human motion onto the 29-DoF G1 and fine-tuned GR00T N1.7 and π0.5 on it; simulation and open-loop only, no hardware run", link: "projects/g1-humanoid-vla-imitation.html" }
       ],
       "Unitree Go1": [
         { name: "Upcoming Project", desc: "Embedded navigation and autonomy on a Jetson Nano (Rust)", link: null }
