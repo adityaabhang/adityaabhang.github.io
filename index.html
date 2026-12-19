@@ -784,6 +784,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="tag" data-skill="Imitation Learning">Imitation Learning</span>
             <span class="tag" data-skill="VLM">VLM</span>
             <span class="tag" data-skill="VLA">VLA</span>
+            <span class="tag" data-skill="TensorFlow">TensorFlow</span>
+            <span class="tag" data-skill="Anomaly Detection">Anomaly Detection</span>
+            <span class="tag" data-skill="Signal Processing">Signal Processing</span>
           </div>
           <div class="tags tags-secondary">
             <span class="tags-secondary-label">Exploring</span>
@@ -809,6 +812,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="tag" data-skill="Lua">Lua</span>
             <span class="tag" data-skill="Node-RED">Node-RED</span>
             <span class="tag" data-skill="LeRobot">LeRobot</span>
+            <span class="tag" data-skill="MTConnect">MTConnect</span>
+            <span class="tag" data-skill="MySQL">MySQL</span>
           </div>
           <div class="tags tags-secondary">
             <span class="tags-secondary-label">Exploring</span>
@@ -849,6 +854,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="tag" data-skill="Kinematics & Dynamics">Kinematics &amp; Dynamics</span>
             <span class="tag" data-skill="Control Systems (PID)">Control Systems (PID)</span>
             <span class="tag" data-skill="Sensor Integration">Sensor Integration</span>
+            <span class="tag" data-skill="Industrial IoT">Industrial IoT</span>
+            <span class="tag" data-skill="Industrial Protocols">Industrial Protocols (Modbus, IO-Link)</span>
           </div>
           <div class="tags tags-secondary">
             <span class="tags-secondary-label">Foundational</span>
@@ -968,7 +975,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         { name: "TDS Plasma Cutting Monitoring", desc: "Threshold matching and ML-based classification of plasma cut sheet thickness", link: "projects/tds-plasma-monitoring.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Semantic segmentation for drivable vs. non-drivable terrain classification", link: "projects/terrain-path-planning.html" },
         { name: "Imitation Learning for Robot Manipulation", desc: "Imitation learning from teleoperation demonstrations for pick-and-place tasks", link: "projects/ie574-imitation-learning.html" },
-        { name: "Computer Vision Coursework (12 Assignments)", desc: "AdaBoost with Haar features, decision trees, PCA and LDA, ISOMAP manifold clustering", link: "coursework/ece661-cv/index-ece661.html" }
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "AdaBoost with Haar features, decision trees, PCA and LDA, ISOMAP manifold clustering", link: "coursework/ece661-cv/index-ece661.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Neural-network anomaly detection on vibration data, a CNN for pump sound recognition, and five machine learning homework assignments", link: "coursework/me597-iiot/index-me597.html" }
       ],
       "Object Tracking": [
         { name: "Autonomous Drone Navigation", desc: "ByteTrack and BoT-SORT based multi-object tracking through heavy occlusions", link: "projects/drone-navigation.html" }
@@ -999,7 +1007,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Segmentation inference and navigation stack integration", link: "projects/terrain-path-planning.html" },
         { name: "Teaching Humanoids to Copy Human Motion", desc: "Retargeting, rendering and LeRobot dataset packaging for 4,553 G1 episodes", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
         { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Training-free grasp core in plain Python and NumPy, 0.15 to 0.35 s per call on one CPU core", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" },
-        { name: "Computer Vision Coursework (12 Assignments)", desc: "Assignment code, including my own homography estimation and inverse warp without OpenCV", link: "coursework/ece661-cv/index-ece661.html" }
+        { name: "Computer Vision Coursework (12 Assignments)", desc: "Assignment code, including my own homography estimation and inverse warp without OpenCV", link: "coursework/ece661-cv/index-ece661.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Sensor reading, Modbus and MTConnect code on a Raspberry Pi, and the TensorFlow, pandas and scikit-learn work in the labs and homework", link: "coursework/me597-iiot/index-me597.html" }
       ],
       "C++": [{ name: "Autonomous Drone Navigation", desc: "Performance-critical components of the real-time navigation stack", link: "projects/drone-navigation.html" }],
       "Rust": [
@@ -1017,10 +1026,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "NumPy": [
         { name: "Cooperative Multi-Robot Transport", desc: "Grid-world representations and matrix operations for RL algorithms", link: "projects/multi-robot-transport.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Numerical processing of sensor data and costmap arrays", link: "projects/terrain-path-planning.html" },
-        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "The whole grasp selector (PCA, chord check, centerline) is about 9 kB of NumPy", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "The whole grasp selector (PCA, chord check, centerline) is about 9 kB of NumPy", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Signal arrays, FFT analysis and feature handling for the sensor data in the labs and homework", link: "coursework/me597-iiot/index-me597.html" }
       ],
       "Git": [{ name: "All Projects", desc: "Version control and collaborative development across all project work", link: "#projects" }],
-      "Grafana": [{ name: "TDS Plasma Cutting Monitoring", desc: "Real-time dashboards visualizing acoustic data, current readings, and thickness classification", link: "projects/tds-plasma-monitoring.html" }],
+      "Grafana": [
+        { name: "TDS Plasma Cutting Monitoring", desc: "Real-time dashboards visualizing acoustic data, current readings, and thickness classification", link: "projects/tds-plasma-monitoring.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Time-series and table panels over a MySQL database, and a full monitoring dashboard for the Raspberry Pi sensor and model output", link: "coursework/me597-iiot/index-me597.html" }
+      ],
       "Lua": [{ name: "Multi-Robot Warehouse Kitting & Fulfillment", desc: "CoppeliaSim scripting for a five-robot coordinated pick-and-place workflow", link: "projects/ie574-warehouse-kitting.html" }],
       "Node-RED": [{ name: "Multi-Robot System Integration", desc: "Orchestrated a 6-task pick-and-place and transport workflow across two cobots and an AMR", link: "projects/ie574-multi-robot-integration.html" }],
       "Nvidia Isaac Sim": [
@@ -1053,7 +1066,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         { name: "BE Mechanical Engineering (Bachelor's)", desc: "Applied across coursework projects", link: null }
       ],
       "Raspberry Pi": [
-        { name: "TDS Plasma Cutting Monitoring", desc: "Edge data collection from acoustic and current sensors", link: "projects/tds-plasma-monitoring.html" }
+        { name: "TDS Plasma Cutting Monitoring", desc: "Edge data collection from acoustic and current sensors", link: "projects/tds-plasma-monitoring.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Headless Raspberry Pi setup, DS18B20 and ADXL345 sensors, and running a trained TensorFlow model on the Pi", link: "coursework/me597-iiot/index-me597.html" }
       ],
       "3D Printing": [
         { name: "Autonomous Drone Navigation", desc: "3D-printed components for the custom quadrotor airframe", link: "projects/drone-navigation.html" },
@@ -1085,7 +1099,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ],
       "Sensor Integration": [
         { name: "Autonomous Drone Navigation", desc: "Sensor integration for the onboard flight controller and perception stack", link: "projects/drone-navigation.html" },
-        { name: "TDS In-House Plasma Cutting Monitoring System", desc: "Acoustic and current sensor integration for real-time monitoring", link: "projects/tds-plasma-monitoring.html" }
+        { name: "TDS In-House Plasma Cutting Monitoring System", desc: "Acoustic and current sensor integration for real-time monitoring", link: "projects/tds-plasma-monitoring.html" },
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "DS18B20 temperature and ADXL345 vibration sensors on a Raspberry Pi, a Modbus power meter, and an IO-Link master", link: "coursework/me597-iiot/index-me597.html" }
       ],
       "Tolerance Analysis": [
         { name: "Maharajashree Industrial Solutions", desc: "Tolerance stack-up considerations for the packaging cell mechanism", link: null },
@@ -1112,6 +1127,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "LeRobot": [
         { name: "Imitation Learning for Robot Manipulation", desc: "Visuomotor policy training with the LeRobot framework on a real SO-ARM101 platform", link: "projects/ie574-imitation-learning.html" },
         { name: "Teaching Humanoids to Copy Human Motion", desc: "Packed 4,553 rendered G1 episodes in LeRobot v2.1 format (camera video, 33-D state, 29-D action, text instruction)", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
+      ],
+      "TensorFlow": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "ANN and anomaly-detection models for vibration data, the model run on a Raspberry Pi, a CNN for pump sound recognition deployed with TensorFlow Lite, and CNN and convolutional autoencoder grid searches in the homework", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "Anomaly Detection": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Classifying normal and abnormal vacuum pump vibration data with neural-network models, then running the model on a Raspberry Pi and logging its output to MySQL for Grafana", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "Signal Processing": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Time-domain and frequency-domain (FFT) analysis of axial fan and vacuum pump vibration, Mel spectrograms of pump sound with librosa, and wavelet feature extraction in homework 2", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "MTConnect": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Ran an MTConnect agent on a laptop and a Raspberry Pi, edited the device data model, wrote adapters for one and for several sensors, queried the agent with XPath, and streamed model predictions and sound through MTConnect", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "MySQL": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "SQL queries and PyMySQL scripts that write sensor and model output to a database, which Grafana then reads", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "Industrial IoT": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Eleven labs building one condition-monitoring pipeline on a Raspberry Pi: sensors, industrial protocols, MTConnect middleware, MySQL, Grafana dashboards and machine learning on the edge device", link: "coursework/me597-iiot/index-me597.html" }
+      ],
+      "Industrial Protocols": [
+        { name: "ME 597 IIoT: Labs and Machine Learning Homework", desc: "Collected power-meter data over Modbus with pymodbus and read an IO-Link master through its JSON interface", link: "coursework/me597-iiot/index-me597.html" }
+        ,{ name: "Multi-Robot System Integration", desc: "TM-12S cobot triggered over Modbus from Node-RED", link: "projects/ie574-multi-robot-integration.html" }
       ],
       "Boston Dynamics Spot": [
         { name: "Low-Light Dense Monocular SLAM on Jetson", desc: "Re-tuned the SLAM pipeline for a Spot-mounted fixed-exposure camera", link: "projects/low-light-slam.html" }
