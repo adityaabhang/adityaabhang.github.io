@@ -113,9 +113,9 @@
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1.25rem; }
     .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
     .project-card:hover { border-color: var(--accent); box-shadow: 0 12px 28px -12px rgba(17,20,26,0.14); }
-    .project-img { width: 100%; height: 200px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; position: relative; }
-    .project-img img { width: 100%; height: 100%; object-fit: cover; }
-    .project-img video { width: 100%; height: 100%; object-fit: cover; }
+    .project-img { width: 100%; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; position: relative; }
+    .project-img img { width: 100%; height: 100%; object-fit: contain; }
+    .project-img video { width: 100%; height: 100%; object-fit: contain; }
     .project-img .photo-placeholder { color: var(--text-secondary); font-size: 0.75rem; text-align: center; opacity: 0.5; position: absolute; pointer-events: none; }
     .project-body { padding: 1.25rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
     .project-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.15rem; }
@@ -157,7 +157,7 @@
 
     /* Gallery slider */
     .proj-gallery { position: relative; width: 100%; height: 100%; }
-    .proj-gallery img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease; opacity: 0; }
+    .proj-gallery img { width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease; opacity: 0; }
     .proj-gallery img.active { opacity: 1; position: relative; }
     .gallery-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 10; }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: background 0.2s; }
@@ -293,6 +293,8 @@
       .hero-motif .track { animation: none; stroke-dashoffset: 0; }
     }
   </style>
+  <link rel="stylesheet" href="assets/fit-media.css" />
+  <script defer src="assets/fit-media.js"></script>
 </head>
 <body>
   <div class="skill-popup-overlay" id="skillPopup">
@@ -436,12 +438,12 @@
           <img src="media/g1-vla/g1-render-frax.webp" alt="Unitree G1 humanoid rendered in Isaac Sim from retargeted human motion" loading="lazy" />
         </div>
         <div class="project-body">
-          <h3>Unitree G1: Retargeted Human Motion and VLA Imitation</h3>
+          <h3>Teaching Humanoids to Copy Human Motion</h3>
           <div class="project-meta">CS 593, Purdue • Fall 2026</div>
           <p>Retargeted 4,553 human motion windows to a 29-DoF G1 with Frax and SOMA, then fine-tuned GR00T N1.7 and &pi;0.5 on them. &pi;0.5 beat a hold-pose baseline on 456 held-out episodes (0.1328 vs 0.2228 rad); GR00T N1.7 did not. Open-loop only, no hardware run.</p>
           <div class="project-footer">
             <div class="tags"><span class="tag">Humanoid</span><span class="tag">Isaac Sim</span><span class="tag">VLA</span><span class="tag">Imitation Learning</span></div>
-            <a href="projects/g1-humanoid-vla-imitation.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="projects/teaching-humanoids-to-copy-human-motion.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </div>
       </div>
@@ -451,12 +453,12 @@
           <img src="media/fr3-grasping/sim-banana.webp" alt="Simulated Franka FR3 picking a banana with a centerline grasp" loading="lazy" />
         </div>
         <div class="project-body">
-          <h3>Franka FR3 Grasp Selection with PCA and a Centerline Rule</h3>
+          <h3>Grab Any Fruit, Regular or Oddly Shaped</h3>
           <div class="project-meta">ECET 549, Purdue • Fall 2026</div>
           <p>A grasp selector that needs no training and no GPU, tested on 60 photos of plastic fruit, 48 Jacquard scenes and an Isaac Sim FR3. The centerline rule picked bananas a median 1.2 mm from their middle; it did 31 of 35 simulated pick-and-places. Not yet run on the real arm.</p>
           <div class="project-footer">
             <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Franka FR3</span><span class="tag">Isaac Sim</span><span class="tag">PCA</span></div>
-            <a href="projects/fr3-grasp-selection.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="projects/grab-any-fruit-regular-or-oddly-shaped.html" class="read-more">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </div>
       </div>
@@ -899,12 +901,12 @@
       "Computer Vision": [
         { name: "Autonomous Drone Navigation", desc: "Multi-object tracking pipeline for human subjects through dense forest environments", link: "projects/drone-navigation.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "RGB-D camera fusion for terrain classification and dynamic costmap generation", link: "projects/terrain-path-planning.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "PCA long axis and skeleton centerline from an object mask to choose a two-finger grasp point", link: "projects/fr3-grasp-selection.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "PCA long axis and skeleton centerline from an object mask to choose a two-finger grasp point", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" },
         { name: "Computer Vision Coursework (12 Assignments)", desc: "Homographies, interest points, rectification, epipolar geometry, stereo and segmentation across 12 assignments", link: "coursework/ece661-cv/index-ece661.html" }
       ],
       "Robotic Perception": [
         { name: "Autonomous Drone Navigation", desc: "LiDAR and RGB sensor fusion for obstacle detection in unstructured terrain", link: "projects/drone-navigation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Simulated hand-mounted depth camera from three views, table removal and clustering to isolate one object for grasping", link: "projects/fr3-grasp-selection.html" }
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Simulated hand-mounted depth camera from three views, table removal and clustering to isolate one object for grasping", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "SLAM": [
         { name: "Low-Light Dense Monocular SLAM on Jetson", desc: "Learned dense monocular SLAM stack (MASt3R-SLAM + Dark3R) ported to Jetson AGX Orin for real-time low-light operation", link: "projects/low-light-slam.html" }
@@ -950,27 +952,27 @@
       ],
       "Imitation Learning": [
         { name: "Imitation Learning for Robot Manipulation", desc: "Teleoperation demos and visuomotor policy training with LeRobot on a real SO-ARM101 platform", link: "projects/ie574-imitation-learning.html" },
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Built 4,553 G1 demonstrations from retargeted human motion and fine-tuned two policies on them; open-loop evaluation against a hold-pose baseline, no closed-loop or hardware run", link: "projects/g1-humanoid-vla-imitation.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Built 4,553 G1 demonstrations from retargeted human motion and fine-tuned two policies on them; open-loop evaluation against a hold-pose baseline, no closed-loop or hardware run", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
       ],
       "VLM": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Vision-language backbones inside the fine-tuned policies: Cosmos-Reason2 (Qwen3-VL based) in GR00T N1.7 and PaliGemma in π0.5", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Vision-language backbone (PaliGemma) inside the π0.5-DROID policy run on the lab FR3", link: "projects/fr3-grasp-selection.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Vision-language backbones inside the fine-tuned policies: Cosmos-Reason2 (Qwen3-VL based) in GR00T N1.7 and PaliGemma in π0.5", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Vision-language backbone (PaliGemma) inside the π0.5-DROID policy run on the lab FR3", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "VLA": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Vision-language-action models: fine-tuned GR00T N1.7 and π0.5 on G1 episodes; π0.5 beat a hold-pose baseline open-loop, GR00T N1.7 did not", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Vision-language-action model: π0.5-DROID run on the lab FR3 (7 of 41 runs succeeded) as the learned baseline for a training-free grasp selector", link: "projects/fr3-grasp-selection.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Vision-language-action models: fine-tuned GR00T N1.7 and π0.5 on G1 episodes; π0.5 beat a hold-pose baseline open-loop, GR00T N1.7 did not", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Vision-language-action model: π0.5-DROID run on the lab FR3 (7 of 41 runs succeeded) as the learned baseline for a training-free grasp selector", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "WAM": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/fr3-grasp-selection.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "Python": [
         { name: "Autonomous Drone Navigation", desc: "Core CV pipeline for tracking and the planner bridge", link: "projects/drone-navigation.html" },
         { name: "TDS Plasma Cutting Monitoring", desc: "Sensor data collection, processing, and thickness classification", link: "projects/tds-plasma-monitoring.html" },
         { name: "Cooperative Multi-Robot Transport", desc: "RL algorithm implementation and grid-world simulation", link: "projects/multi-robot-transport.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Segmentation inference and navigation stack integration", link: "projects/terrain-path-planning.html" },
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeting, rendering and LeRobot dataset packaging for 4,553 G1 episodes", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Training-free grasp core in plain Python and NumPy, 0.15 to 0.35 s per call on one CPU core", link: "projects/fr3-grasp-selection.html" },
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Retargeting, rendering and LeRobot dataset packaging for 4,553 G1 episodes", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Training-free grasp core in plain Python and NumPy, 0.15 to 0.35 s per call on one CPU core", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" },
         { name: "Computer Vision Coursework (12 Assignments)", desc: "Assignment code, including my own homography estimation and inverse warp without OpenCV", link: "coursework/ece661-cv/index-ece661.html" }
       ],
       "C++": [{ name: "Autonomous Drone Navigation", desc: "Performance-critical components of the real-time navigation stack", link: "projects/drone-navigation.html" }],
@@ -989,7 +991,7 @@
       "NumPy": [
         { name: "Cooperative Multi-Robot Transport", desc: "Grid-world representations and matrix operations for RL algorithms", link: "projects/multi-robot-transport.html" },
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Numerical processing of sensor data and costmap arrays", link: "projects/terrain-path-planning.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "The whole grasp selector (PCA, chord check, centerline) is about 9 kB of NumPy", link: "projects/fr3-grasp-selection.html" }
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "The whole grasp selector (PCA, chord check, centerline) is about 9 kB of NumPy", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "Git": [{ name: "All Projects", desc: "Version control and collaborative development across all project work", link: "#projects" }],
       "Grafana": [{ name: "TDS Plasma Cutting Monitoring", desc: "Real-time dashboards visualizing acoustic data, current readings, and thickness classification", link: "projects/tds-plasma-monitoring.html" }],
@@ -997,8 +999,8 @@
       "Node-RED": [{ name: "Multi-Robot System Integration", desc: "Orchestrated a 6-task pick-and-place and transport workflow across two cobots and an AMR", link: "projects/ie574-multi-robot-integration.html" }],
       "Nvidia Isaac Sim": [
         { name: "Autonomous Drone Navigation", desc: "Simulation environment for testing navigation algorithms", link: "projects/drone-navigation.html" },
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Rendered retargeted motions on a 29-DoF G1 with a following camera at 15 Hz (kinematic playback, not physics)", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Franka FR3 with a simulated D435i depth camera; grasp, lift, hold and place scored from simulator state", link: "projects/fr3-grasp-selection.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Rendered retargeted motions on a 29-DoF G1 with a following camera at 15 Hz (kinematic playback, not physics)", link: "projects/teaching-humanoids-to-copy-human-motion.html" },
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Franka FR3 with a simulated D435i depth camera; grasp, lift, hold and place scored from simulator state", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "Gazebo": [
         { name: "Vision-Guided Terrain-Aware Path Planning", desc: "Full simulation environment for closed-loop navigation testing", link: "projects/terrain-path-planning.html" },
@@ -1047,7 +1049,7 @@
       ],
       "Kinematics & Dynamics": [
         { name: "Intro to Robotics ROS Simulation Labs (4 Labs)", desc: "Forward/inverse kinematics, trajectory planning, and Jacobian analysis for a UR arm", link: "coursework/ece569-labs/index-ece569.html" },
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Inverse-kinematics retargeting of human motion to all 29 joints of the G1 with Frax and SOMA", link: "projects/g1-humanoid-vla-imitation.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Inverse-kinematics retargeting of human motion to all 29 joints of the G1 with Frax and SOMA", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
       ],
       "Control Systems (PID)": [
         { name: "Autonomous Drone Navigation", desc: "PID tuning for flight control and stabilization", link: "projects/drone-navigation.html" }
@@ -1064,13 +1066,13 @@
         { name: "BE Mechanical Engineering (Bachelor's)", desc: "Applied across coursework and project design work", link: null }
       ],
       "Motion Retargeting": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeted AMASS human motion to a 29-DoF G1 with Frax and SOMA, after a midterm with General Motion Retargeting (GMR); compared visually, not on stability", link: "projects/g1-humanoid-vla-imitation.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Retargeted AMASS human motion to a 29-DoF G1 with Frax and SOMA, after a midterm with General Motion Retargeting (GMR); compared visually, not on stability", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
       ],
       "Grasp Selection": [
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Compared centroid, box and centerline grasp points; centerline had 31 of 35 simulated successes, not statistically significant (paired McNemar p = 0.06); not yet run on the real arm", link: "projects/fr3-grasp-selection.html" }
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Compared centroid, box and centerline grasp points; centerline had 31 of 35 simulated successes, not statistically significant (paired McNemar p = 0.06); not yet run on the real arm", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "Point Cloud Processing": [
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Merged simulated depth from three views, RANSAC table removal and DBSCAN clustering", link: "projects/fr3-grasp-selection.html" }
+        { name: "Grab Any Fruit, Regular or Oddly Shaped", desc: "Merged simulated depth from three views, RANSAC table removal and DBSCAN clustering", link: "projects/grab-any-fruit-regular-or-oddly-shaped.html" }
       ],
       "Multi-View Geometry": [
         { name: "Computer Vision Coursework (12 Assignments)", desc: "Homographies, rectification, fundamental and essential matrices, triangulation and semi-global matching stereo", link: "coursework/ece661-cv/index-ece661.html" }
@@ -1083,7 +1085,7 @@
       ],
       "LeRobot": [
         { name: "Imitation Learning for Robot Manipulation", desc: "Visuomotor policy training with the LeRobot framework on a real SO-ARM101 platform", link: "projects/ie574-imitation-learning.html" },
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Packed 4,553 rendered G1 episodes in LeRobot v2.1 format (camera video, 33-D state, 29-D action, text instruction)", link: "projects/g1-humanoid-vla-imitation.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Packed 4,553 rendered G1 episodes in LeRobot v2.1 format (camera video, 33-D state, 29-D action, text instruction)", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
       ],
       "Boston Dynamics Spot": [
         { name: "Low-Light Dense Monocular SLAM on Jetson", desc: "Re-tuned the SLAM pipeline for a Spot-mounted fixed-exposure camera", link: "projects/low-light-slam.html" }
@@ -1102,7 +1104,7 @@
         { name: "Multi-Robot System Integration", desc: "TM-12 cobot (\"Rosie\") used a vacuum end-effector to drop a magnet into the cup while the Freight100 held position", link: "projects/ie574-multi-robot-integration.html" }
       ],
       "Unitree G1 Humanoid": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Retargeted human motion onto the 29-DoF G1 and fine-tuned GR00T N1.7 and π0.5 on it; simulation and open-loop only, no hardware run", link: "projects/g1-humanoid-vla-imitation.html" }
+        { name: "Teaching Humanoids to Copy Human Motion", desc: "Retargeted human motion onto the 29-DoF G1 and fine-tuned GR00T N1.7 and π0.5 on it; simulation and open-loop only, no hardware run", link: "projects/teaching-humanoids-to-copy-human-motion.html" }
       ],
       "Unitree Go1": [
         { name: "Upcoming Project", desc: "Embedded navigation and autonomy on a Jetson Nano (Rust)", link: null }

@@ -14,12 +14,13 @@
     .project-hero { max-width: var(--max-w); margin: 0 auto; padding: 7rem 1.5rem 2.5rem; }
     .project-hero .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.5rem; }
     .project-hero h1 { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+    .project-hero .subtitle { font-size: 1.05rem; font-weight: 500; color: var(--accent); margin: -0.15rem 0 0.75rem; }
     .project-hero .meta { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
     .project-hero .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag { font-size: 0.78rem; font-weight: 500; padding: 0.25rem 0.65rem; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; }
     .project-img-hero { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem 2.5rem; }
-    .project-img-hero .img-container { width: 100%; height: 360px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .project-img-hero .img-container img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .project-img-hero .img-container { width: 100%; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .project-img-hero .img-container img { width: 100%; height: 100%; object-fit: contain; display: none; }
     .photo-placeholder { color: var(--text-secondary); font-size: 0.8rem; opacity: 0.5; }
     article { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem 4rem; }
     article h2 { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
@@ -42,7 +43,7 @@
     .project-nav a.read-more { color: var(--accent); }
     .project-nav a.read-more:hover { color: #fff; }
     footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; text-align: center; font-size: 0.8rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
-    @media (max-width: 768px) { .project-hero h1 { font-size: 1.7rem; } .project-img-hero .img-container { height: 220px; } .nav-links { display: none; } }
+    @media (max-width: 768px) { .project-hero h1 { font-size: 1.7rem; } .nav-links { display: none; } }
   
     /* EXTENDED COMPONENTS */
     .hero { max-width: 960px; margin: 0 auto; padding: 8rem 1.5rem 3.5rem; }
@@ -194,8 +195,8 @@ nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
 .timeline-item li { position: relative; padding-left: 1rem; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.6; }
 .timeline-item li::before { content: '\2013'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
 
-.project-img { width: 100%; height: 200px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; }
-.project-img img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.project-img { width: 100%; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; }
+.project-img img { width: 100%; height: 100%; object-fit: contain; display: none; }
 .project-meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
 .project-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
 .read-more { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 0.4rem 0.85rem; border: 1px solid #C7D6E4; background: #EEF3F8; border-radius: 6px; transition: all 0.2s; white-space: nowrap; }
@@ -218,12 +219,12 @@ nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
 .edu-right .date { font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; }
 .edu-right .gpa { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-top: 0.25rem; }
 
-.video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 1rem 0; border: 1px solid var(--border); }
+.video-container { position: relative; overflow: hidden; border-radius: 10px; margin: 1rem 0; border: 1px solid var(--border); }
 .video-container video, .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 /* Gallery slider for detail pages */
 .project-img-hero .img-container .proj-gallery { position: relative; width: 100%; height: 100%; }
-.project-img-hero .img-container .proj-gallery img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease; opacity: 0; display: block; }
+.project-img-hero .img-container .proj-gallery img { width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease; opacity: 0; display: block; }
 .project-img-hero .img-container .proj-gallery img.active { opacity: 1; position: relative; }
 .project-img-hero .img-container .gallery-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 10; }
 .project-img-hero .img-container .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: background 0.2s; }
@@ -254,7 +255,7 @@ nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
 
 .project-img-hero .img-container .compare-slider { position: relative; width: 100%; height: 100%; }
 .compare-stage { position: relative; width: 100%; height: 100%; overflow: hidden; cursor: ew-resize; touch-action: none; }
-.project-img-hero .img-container .compare-stage img.compare-img { position: absolute; top: 0; left: 0; height: 100%; width: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.project-img-hero .img-container .compare-stage img.compare-img { position: absolute; top: 0; left: 0; height: 100%; width: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
 .compare-clip { position: absolute; top: 0; left: 0; height: 100%; width: 50%; overflow: hidden; }
 .project-img-hero .img-container .compare-clip img.compare-img { width: var(--stage-w, 100%); max-width: none; }
 .compare-handle {

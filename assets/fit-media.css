@@ -1,0 +1,40 @@
+/* Media boxes take the shape of the image or video they hold, with no cropping and no zoom.
+   fit-media.js sets --ar (naturalWidth / naturalHeight) on each box when the media loads or
+   becomes the active slide. --L is the shared maximum long side. */
+.project-img,
+.project-img-hero .img-container,
+.video-container {
+  --ar: 1.7778;
+  --L: 800px;
+  height: auto !important;
+  padding-bottom: 0 !important;
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(var(--L) * min(1, var(--ar)))) !important;
+  margin-left: auto;
+  margin-right: auto;
+  transition: aspect-ratio .5s cubic-bezier(.22, .8, .24, 1), width .5s cubic-bezier(.22, .8, .24, 1);
+}
+.project-img { --L: max(100%, 380px); }
+.video-container { position: relative; }
+
+.project-img img, .project-img video,
+.project-img-hero .img-container img, .project-img-hero .img-container video,
+.video-container video {
+  object-fit: contain !important;
+}
+.video-container video, .video-container iframe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+.project-img-hero .img-container > video { width: 100%; height: 100%; display: block; }
+
+/* Loose images and videos in article text keep their own shape, capped at the same long side. */
+img.fit-img, video.fit-img {
+  display: block;
+  margin-left: auto; margin-right: auto;
+  width: 100%; height: auto;
+  max-width: min(100%, calc(800px * min(1, var(--ar, 1))));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-img, .project-img-hero .img-container, .video-container { transition: none; }
+}
