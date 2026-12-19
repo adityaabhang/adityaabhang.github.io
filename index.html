@@ -20,6 +20,7 @@
   <meta name="theme-color" content="#0F1620" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1620'/%3E%3Cpath d='M8 21V11l8 5 8-5v10' fill='none' stroke='%233A7BBF' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23C77D2E'/%3E%3C/svg%3E" />
   <script defer src="assets/site.js"></script>
+  <script>setTimeout(function(){document.querySelectorAll(".fade-in").forEach(function(e){e.classList.add("visible")})},3000)</script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -282,6 +283,7 @@
 
     @media (max-width: 768px) { .hero-motif { display: none; } }
     @media (scripting: none) {
+      .fade-in { opacity: 1 !important; transform: none !important; }
       [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -851,7 +853,7 @@
   </section>
 
   <section id="robots" class="fade-in">
-    <div class="section-label">Hands-On Hardware</div>
+    <div class="section-label">Robots &amp; Platforms</div>
     <h2 class="section-title">Robots Worked On</h2>
     <div class="divider"></div>
     <div class="platform-strip" data-reveal-stagger>
@@ -973,8 +975,8 @@
         { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Vision-language-action model: π0.5-DROID run on the lab FR3 (7 of 41 runs succeeded) as the learned baseline for a training-free grasp selector", link: "projects/fr3-grasp-selection.html" }
       ],
       "WAM": [
-        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "World action models (WAM) in the humanoid imitation project", link: "projects/g1-humanoid-vla-imitation.html" },
-        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "World action models (WAM) in the computer-vision grasping project", link: "projects/fr3-grasp-selection.html" }
+        { name: "Unitree G1: Retargeted Human Motion and VLA Imitation", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/g1-humanoid-vla-imitation.html" },
+        { name: "Franka FR3 Grasp Selection with PCA and a Centerline Rule", desc: "Exploring world action models (WAM), which predict future world states as well as actions, alongside the VLA work in this project", link: "projects/fr3-grasp-selection.html" }
       ],
       "Python": [
         { name: "Autonomous Drone Navigation", desc: "Core CV pipeline for tracking and the planner bridge", link: "projects/drone-navigation.html" },
@@ -1127,7 +1129,7 @@
       document.getElementById('popupSkillName').textContent = skill;
       const projEl = document.getElementById('popupProjects');
       if (!projects || projects.length === 0) {
-        projEl.innerHTML = '<p style="font-size:0.85rem;color:var(--text-secondary);">Foundation skill — applied across coursework and professional work.</p>';
+        projEl.innerHTML = '<p style="font-size:0.85rem;color:var(--text-secondary);">Foundation skill, applied across coursework and professional work.</p>';
       } else {
         projEl.innerHTML = projects.map(p => {
           var title = p.link ? '<a href="' + p.link + '">' + p.name + '</a>' : '<span class="skill-popup-project-name">' + p.name + '</span>';
