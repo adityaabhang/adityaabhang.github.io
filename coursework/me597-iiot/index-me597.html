@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5SMJJJRF');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 597 IIoT Coursework — Aditya Abhang</title>
+  <meta name="description" content="Coursework for ME 597 IIoT: eleven Raspberry Pi labs from sensor data collection and MTConnect to databases, Grafana and machine learning on the edge, plus five machine learning homework assignments." />
+  <link rel="canonical" href="https://adityaabhang.github.io/coursework/me597-iiot/index-me597.html" />
+  <meta property="og:description" content="Coursework for ME 597 IIoT: eleven Raspberry Pi labs from sensor data collection and MTConnect to databases, Grafana and machine learning on the edge, plus five machine learning homework assignments." />
+  <meta property="og:title" content="ME 597 IIoT Coursework — Aditya Abhang" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://adityaabhang.github.io/coursework/me597-iiot/index-me597.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"ME 597 IIoT","provider":{"@type":"CollegeOrUniversity","name":"Purdue University"},"description":"Eleven labs on industrial IoT with a Raspberry Pi and five machine learning homework assignments.","url":"https://adityaabhang.github.io/coursework/me597-iiot/index-me597.html"}</script>
+  <link rel="stylesheet" href="../../assets/fit-media.css" />
+  <script defer src="../../assets/fit-media.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SMJJJRF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <nav>
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-name">Aditya Abhang</a>
+      <div class="nav-links">
+        <a href="../../index.html#skills">Skills</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="https://github.com/adityaabhang">GitHub</a>
+      </div>
+      <a href="../../index.html#projects" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        All Projects
+      </a>
+    </div>
+  </nav>
+
+  <header class="project-hero">
+    <div class="label">ME 597, IIoT</div>
+    <h1>ME 597 IIoT Coursework</h1>
+    <div class="meta">Spring 2026 • Purdue University • 11 labs and 5 machine learning homework assignments</div>
+    <div class="tags">
+      <span class="tag">Industrial IoT</span>
+      <span class="tag">Raspberry Pi</span>
+      <span class="tag">MTConnect</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Grafana</span>
+      <span class="tag">TensorFlow</span>
+      <span class="tag">Python</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="highlight">
+      <p>The labs build one condition-monitoring pipeline on a <strong>Raspberry Pi</strong>: sensors and industrial protocols at the bottom, MTConnect middleware, a MySQL database and Grafana dashboards above them, and machine learning models for anomaly detection and sound recognition running on the edge device. The homework assignments cover the machine learning side in more depth.</p>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="progress-label">11 / 11 Labs and 5 / 5 Homework Assignments Complete</div>
+
+    <h2 style="margin-top:2rem;">Labs</h2>
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-num">00</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Edge computer and headless setup</h3>
+        <p>Setting up a Raspberry Pi as a headless edge computer: SSH access, basic configuration and a static IP.</p>
+        <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">SSH</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">01</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Temperature sensor data collection</h3>
+        <p>Wiring a DS18B20 sensor, reading it in Python, then saving timestamped readings to CSV and plotting them.</p>
+        <img src="../../media/me597/lab01-temperature.webp" alt="Temperature graph from the DS18B20 sensor over about 65 seconds" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">DS18B20</span><span class="tag">Python</span><span class="tag">CSV</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">02</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Vibration sensing with the ADXL345</h3>
+        <p>Wiring an ADXL345 accelerometer over I2C, recording an axial fan in off, normal and abnormal states, then analysing the data in the time and frequency domains.</p>
+        <img src="../../media/me597/lab02-fan-frequency.webp" alt="Frequency-domain comparison of normal and abnormal axial fan vibration on the x, y and z axes" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">ADXL345</span><span class="tag">I2C</span><span class="tag">FFT</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">03</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Industrial data protocols</h3>
+        <p>Collecting power-meter data over Modbus and reading an IO-Link master through its JSON interface.</p>
+        <div class="tags"><span class="tag">Modbus</span><span class="tag">IO-Link</span><span class="tag">pymodbus</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">04</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>MTConnect agent</h3>
+        <p>Running an MTConnect agent on a laptop and on the Raspberry Pi, modifying the device data model, and simulating an adapter.</p>
+        <div class="tags"><span class="tag">MTConnect</span><span class="tag">Agent</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">05</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>MTConnect adapters and client</h3>
+        <p>One adapter for several sensors versus several adapters, and a client that queries the agent with XPath.</p>
+        <div class="tags"><span class="tag">MTConnect</span><span class="tag">Adapter</span><span class="tag">XPath</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">06</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>SQL database</h3>
+        <p>MySQL basics and SQL queries, then writing sensor data into a database from Python with PyMySQL.</p>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">PyMySQL</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">07</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Grafana dashboards</h3>
+        <p>Building time-series and table panels in Grafana, and putting together a full monitoring dashboard.</p>
+        <div class="tags"><span class="tag">Grafana</span><span class="tag">MySQL</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">08</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Machine learning 1: data collection and a neural network</h3>
+        <p>Collecting labelled vibration data for normal and abnormal vacuum conditions, then training a neural network for anomaly classification in TensorFlow.</p>
+        <img src="../../media/me597/lab08-abnormal-spectrum.webp" alt="Time-domain and frequency-domain plots of abnormal vacuum vibration data on three axes" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">ANN</span><span class="tag">Classification</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">09</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Machine learning 2: model on the edge device</h3>
+        <p>Running the trained TensorFlow model on the Raspberry Pi, streaming predictions through MTConnect, and logging them to MySQL for Grafana.</p>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Edge deployment</span><span class="tag">MTConnect</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">10</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Machine learning 3: real-time sound recognition</h3>
+        <p>A CNN trained on sound spectrograms, deployed with TensorFlow Lite on the Raspberry Pi, with the sound stream coming through MTConnect for pump monitoring.</p>
+        <img src="../../media/me597/lab10-confusion-matrix.webp" alt="Confusion matrix in percent for the sound CNN classifying OFF, ON/airleaking and ON/vacuum" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">CNN</span><span class="tag">TensorFlow Lite</span><span class="tag">librosa</span></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem;">Machine learning homework</h2>
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-num">HW 1</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Data indexing, processing and plotting</h3>
+        <p>Indexing and processing a sensor dataset with pandas and NumPy, and plotting it with Matplotlib.</p>
+        <img src="../../media/me597/hw1-sensor-means.webp" alt="Plot of mean acceleration, voltage and current values against time" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">pandas</span><span class="tag">NumPy</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">HW 2</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Feature extraction</h3>
+        <p>Extracting features from signals with wavelet transforms and scikit-learn.</p>
+        <img src="../../media/me597/hw2-tsne.webp" alt="t-SNE plot separating normal and abnormal samples into two clusters" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">Wavelets</span><span class="tag">scikit-learn</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">HW 3</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Customizing an ANN</h3>
+        <p>Splitting and labelling a feature-selected dataset, setting hyperparameters, and training an ANN with a progress-check callback.</p>
+        <img src="../../media/me597/hw3-ann-training.webp" alt="ANN training loss and accuracy over 300 epochs" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">ANN</span><span class="tag">Keras</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">HW 4</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Grid search for a CNN</h3>
+        <p>A grid search over CNN settings, with the results evaluated and visualized.</p>
+        <img src="../../media/me597/hw4-cnn-confusion.webp" alt="Confusion matrix of the best CNN model from the grid search" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">CNN</span><span class="tag">Grid search</span></div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-num">HW 5</div>
+        <span class="ls ls-d">Completed</span>
+        <h3>Grid search for a convolutional autoencoder</h3>
+        <p>A grid search for a convolutional autoencoder on audio data, with the results visualized.</p>
+        <img src="../../media/me597/hw5-gridsearch-heatmap.webp" alt="Grid search heatmap of test MAE across bottleneck size and activation function" loading="lazy" style="width:100%;height:auto;display:block;margin:0.2rem 0 0.6rem;border:1px solid var(--border);border-radius:6px;" />
+        <div class="tags"><span class="tag">Autoencoder</span><span class="tag">librosa</span></div>
+      </div>
+    </div>
+  </article>
+
+  <footer><p>&copy; 2026 Aditya Uday Abhang</p></footer>
+</body>
+</html>
